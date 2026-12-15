@@ -166,15 +166,19 @@ a {
 }
 
 .app-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: 34px;
   height: 34px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
   border-radius: var(--radius-pill);
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
   font-size: 18px;
+  line-height: 1;
+  text-align: center;
 }
 
 .app-title {
@@ -189,13 +193,28 @@ a {
   justify-content: center;
   width: 40px;
   height: 40px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
   border-radius: var(--radius-pill);
   border: none;
+  appearance: none;
+  -webkit-appearance: none;
   background: var(--md-surface-container);
   color: var(--md-on-surface);
   font-size: 1.1rem;
+  line-height: 1;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.icon-btn > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
 }
 
 .icon-btn:hover {
