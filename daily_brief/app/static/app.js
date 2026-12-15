@@ -1122,22 +1122,37 @@
     return match;
   }
 
-  function setMarqueeTitle(text) {
-    if (el.playerTitleText.textContent === text) return;
-    el.playerTitleText.textContent = text;
-    el.playerMarqueeTrack.classList.remove("scrolling");
+  let marqueeRaf = 0;
 
-    requestAnimationFrame(() => {
+  function updateMarqueeScroll() {
+    cancelAnimationFrame(marqueeRaf);
+    marqueeRaf = requestAnimationFrame(() => {
+      el.playerMarqueeTrack.classList.remove("scrolling");
+      el.playerMarqueeViewport.classList.remove("is-scrolling");
+      el.playerMarqueeTrack.style.removeProperty("--marquee-distance");
+      el.playerMarqueeTrack.style.removeProperty("--marquee-duration");
+
       const viewportW = el.playerMarqueeViewport.clientWidth;
-      const textW = el.playerTitleText.scrollWidth;
-      if (textW > viewportW - 8) {
-        const overflow = textW - viewportW + 24;
-        const duration = Math.max(8, Math.min(28, overflow / 28));
+      const textW = Math.ceil(el.playerMarqueeTrack.getBoundingClientRect().width);
+
+      if (viewportW > 0 && textW > viewportW + 2) {
+        // Account for 12px left + 12px right padding added when .scrolling is active
+        const overflow = textW + 24 - viewportW;
+        const duration = Math.max(7, Math.min(32, overflow / 32 + 3));
         el.playerMarqueeTrack.style.setProperty("--marquee-distance", `-${overflow}px`);
         el.playerMarqueeTrack.style.setProperty("--marquee-duration", `${duration.toFixed(1)}s`);
+        // Force reflow so animation restarts cleanly for the new title
+        void el.playerMarqueeTrack.offsetWidth;
+        el.playerMarqueeViewport.classList.add("is-scrolling");
         el.playerMarqueeTrack.classList.add("scrolling");
       }
     });
+  }
+
+  function setMarqueeTitle(text) {
+    if (el.playerTitleText.textContent === text) return;
+    el.playerTitleText.textContent = text;
+    updateMarqueeScroll();
   }
 
   function renderSeekbarChapters() {
@@ -1490,6 +1505,12 @@
       setTheme(cur === "dark" ? "light" : "dark");
       if (state.view.type === "settings") renderDetail();
     });
+
+    window.addEventListener("resize", updateMarqueeScroll);
+    if (typeof ResizeObserver !== "undefined") {
+      const marqueeResizeObs = new ResizeObserver(updateMarqueeScroll);
+      marqueeResizeObs.observe(el.playerMarqueeViewport);
+    }
 
     try {
       await loadBriefingsList();

@@ -874,15 +874,20 @@ a {
   align-items: center;
   gap: 10px;
   min-height: 20px;
+  min-width: 0;
 }
 
 .marquee-viewport {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   position: relative;
-  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.marquee-viewport.is-scrolling {
+  mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
 }
 
 .marquee-track {
@@ -890,10 +895,13 @@ a {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--md-on-surface-variant);
-  padding-left: 4px;
+  padding-left: 0;
+  will-change: transform;
 }
 
 .marquee-track.scrolling {
+  padding-left: 12px;
+  padding-right: 12px;
   animation: marqueeScroll var(--marquee-duration, 16s) linear infinite;
 }
 
