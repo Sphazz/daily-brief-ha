@@ -299,6 +299,21 @@ async def handle_scan_local(request: web.Request) -> web.Response:
     )
 
 
+async def handle_taxonomy_summary(request: web.Request) -> web.Response:
+    db: Database = request.app["db"]
+    return web.json_response(db.get_taxonomy_summary())
+
+
+async def handle_taxonomy_items(request: web.Request) -> web.Response:
+    kind = str(request.query.get("kind") or "").strip().lower()
+    value = str(request.query.get("value") or "").strip()
+    if kind not in ("category", "tag") or not value:
+        return web.json_response({"error": "Provide kind ('category' or 'tag') and value."}, status=400)
+    db: Database = request.app["db"]
+    items = db.get_items_by_taxonomy(kind, value)
+    return web.json_response({"kind": kind, "value": value, "items": items})
+
+
 async def handle_health(request: web.Request) -> web.Response:
     return web.json_response({"status": "ok"})
 
@@ -342,6 +357,9 @@ def create_app() -> web.Application:
     app.router.add_get("/api/briefings/{date}", handle_get_briefing)
     app.router.add_get("/api/briefings/{date}/audio", handle_audio_stream)
     app.router.add_post("/api/briefings/{date}/download-mp3", handle_download_mp3)
+
+    app.router.add_get("/api/taxonomy", handle_taxonomy_summary)
+    app.router.add_get("/api/taxonomy/items", handle_taxonomy_items)
 
     app.router.add_get("/api/settings", handle_get_settings)
     app.router.add_put("/api/settings", handle_update_settings)

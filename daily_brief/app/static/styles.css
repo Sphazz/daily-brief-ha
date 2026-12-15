@@ -761,6 +761,125 @@ a {
 }
 
 /* ==========================================================================
+   Category & Tags Browser (Tabs, Search, Sort, Entry Cards)
+   ========================================================================== */
+
+.segmented-tabs {
+  display: inline-flex;
+  background: var(--md-surface-container);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  gap: 4px;
+  align-self: flex-start;
+}
+
+.segmented-tab {
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.segmented-tab:hover {
+  color: var(--md-on-surface);
+}
+
+.segmented-tab.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.browser-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.browser-search {
+  flex: 1;
+  min-width: 180px;
+}
+
+.browser-sort {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--md-outline);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  font-size: 0.92rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.browser-sort:focus {
+  border-color: var(--md-primary);
+}
+
+.taxonomy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.taxonomy-card {
+  background: var(--md-surface-container);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-align: left;
+  width: 100%;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.taxonomy-card:hover {
+  background: var(--md-surface-container-high);
+  border-color: var(--md-outline-variant);
+}
+
+.taxonomy-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.taxonomy-card-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.taxonomy-count-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.taxonomy-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.82rem;
+  color: var(--md-on-surface-variant);
+}
+
+/* ==========================================================================
    Settings Form
    ========================================================================== */
 

@@ -19,10 +19,23 @@
     currentBriefing: null,  // full briefing object from /api/briefings/{date}
 
     // Detail view state
-    // { type: "today" | "item" | "filter" | "settings" | "empty", itemId?, filterKind?, filterValue?, returnView? }
+    // { type: "today" | "item" | "filter" | "taxonomy" | "taxonomy_items" | "settings" | "empty", ... }
     view: { type: "empty" },
     mobilePane: "sidebar",  // "sidebar" | "detail"
     transcriptOpen: {},     // { [itemId]: boolean }
+
+    taxonomy: {
+      categories: [],
+      tags: [],
+      tab: "category",      // "category" | "tag"
+      sort: "recent",       // "recent" | "oldest" | "alpha_asc" | "alpha_desc"
+      search: "",
+      selectedKind: null,   // "category" | "tag"
+      selectedValue: null,
+      items: [],
+      itemsSort: "recent",
+      itemsSearch: "",
+    },
 
     settings: null,
     oauthAuthUrl: "",
@@ -273,6 +286,50 @@
     }
   }
 
+  async function openTaxonomyPage(tab = state.taxonomy.tab || "category") {
+    try {
+      const data = await apiFetch("/taxonomy");
+      state.taxonomy.categories = data.categories || [];
+      state.taxonomy.tags = data.tags || [];
+      state.taxonomy.tab = tab;
+      state.view = { type: "taxonomy" };
+      state.mobilePane = "detail";
+      renderAll();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  async function openTaxonomyItems(kind, value) {
+    try {
+      const data = await apiFetch(
+        `/taxonomy/items?kind=${encodeURIComponent(kind)}&value=${encodeURIComponent(value)}`
+      );
+      state.taxonomy.selectedKind = kind;
+      state.taxonomy.selectedValue = value;
+      state.taxonomy.items = data.items || [];
+      state.taxonomy.itemsSort = "recent";
+      state.taxonomy.itemsSearch = "";
+      state.view = { type: "taxonomy_items", kind, value };
+      state.mobilePane = "detail";
+      renderAll();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
+  async function openDateAndItem(dateStr, itemId) {
+    try {
+      await loadBriefing(dateStr);
+      state.sidebarMode = "items";
+      state.view = { type: "item", itemId };
+      state.mobilePane = "detail";
+      renderAll();
+    } catch (err) {
+      showToast(err.message);
+    }
+  }
+
   function goBackToDates() {
     state.sidebarMode = "dates";
     state.mobilePane = "sidebar";
@@ -303,7 +360,19 @@
       todayBtn.addEventListener("click", openTodayShortcut);
       container.appendChild(todayBtn);
 
-      // 2nd option: ⚙ Settings
+      // 2nd option: Category & Tags
+      const taxBtn = document.createElement("button");
+      taxBtn.type = "button";
+      const isTaxActive = state.view.type === "taxonomy" || state.view.type === "taxonomy_items";
+      taxBtn.className = "nav-row nav-action" + (isTaxActive ? " active" : "");
+      taxBtn.innerHTML = `
+        <span class="nav-row-icon">🏷</span>
+        <span class="nav-row-text">Category &amp; Tags</span>
+      `;
+      taxBtn.addEventListener("click", () => openTaxonomyPage(state.taxonomy.tab));
+      container.appendChild(taxBtn);
+
+      // 3rd option: ⚙ Settings
       const settingsBtn = document.createElement("button");
       settingsBtn.type = "button";
       settingsBtn.className = "nav-row nav-action" + (state.view.type === "settings" ? " active" : "");
@@ -330,7 +399,11 @@
       for (const b of state.briefings) {
         const btn = document.createElement("button");
         btn.type = "button";
-        const isActive = state.selectedDate === b.date && state.view.type !== "settings";
+        const isActive =
+          state.selectedDate === b.date &&
+          state.view.type !== "settings" &&
+          state.view.type !== "taxonomy" &&
+          state.view.type !== "taxonomy_items";
         btn.className = "nav-row" + (isActive ? " active" : "");
         btn.innerHTML = `
           <span class="nav-row-text">${escapeHtml(formatLongDate(b.date))}</span>
@@ -412,6 +485,10 @@
       }
     } else if (state.view.type === "filter" && state.currentBriefing) {
       renderFilterView(container, state.currentBriefing, state.view.filterKind, state.view.filterValue);
+    } else if (state.view.type === "taxonomy") {
+      renderTaxonomyView(container);
+    } else if (state.view.type === "taxonomy_items") {
+      renderTaxonomyItemsView(container);
     } else if (state.view.type === "settings") {
       renderSettingsView(container);
     } else {
@@ -788,6 +865,281 @@
 
       container.appendChild(card);
     }
+  }
+
+  function sortTaxonomyEntries(entries, sortMode) {
+    const copy = [...entries];
+    if (sortMode === "alpha_asc") {
+      copy.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+    } else if (sortMode === "alpha_desc") {
+      copy.sort((a, b) => b.name.localeCompare(a.name, undefined, { sensitivity: "base" }));
+    } else if (sortMode === "oldest") {
+      copy.sort(
+        (a, b) =>
+          (a.last_date || "").localeCompare(b.last_date || "") ||
+          a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+      );
+    } else {
+      // "recent" (default)
+      copy.sort(
+        (a, b) =>
+          (b.last_date || "").localeCompare(a.last_date || "") ||
+          a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+      );
+    }
+    return copy;
+  }
+
+  function sortTaxonomyItems(items, sortMode) {
+    const copy = [...items];
+    if (sortMode === "alpha_asc") {
+      copy.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+    } else if (sortMode === "alpha_desc") {
+      copy.sort((a, b) => b.name.localeCompare(a.name, undefined, { sensitivity: "base" }));
+    } else if (sortMode === "oldest") {
+      copy.sort(
+        (a, b) =>
+          (a.briefing_date || "").localeCompare(b.briefing_date || "") ||
+          (a.position ?? 0) - (b.position ?? 0)
+      );
+    } else {
+      // "recent" (default)
+      copy.sort(
+        (a, b) =>
+          (b.briefing_date || "").localeCompare(a.briefing_date || "") ||
+          (a.position ?? 0) - (b.position ?? 0)
+      );
+    }
+    return copy;
+  }
+
+  function renderTaxonomyView(container) {
+    const backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "inline-back-btn";
+    backBtn.textContent = "‹ Back";
+    backBtn.addEventListener("click", () => {
+      state.sidebarMode = "dates";
+      state.mobilePane = "sidebar";
+      if (state.currentBriefing) {
+        state.view = { type: "today" };
+      } else {
+        state.view = { type: "empty" };
+      }
+      renderAll();
+    });
+    container.appendChild(backBtn);
+
+    const header = document.createElement("div");
+    header.className = "page-header";
+    header.innerHTML = `<h1 class="page-title">Category &amp; Tags</h1>`;
+    container.appendChild(header);
+
+    // Top tabs: Category | Tags
+    const tabs = document.createElement("div");
+    tabs.className = "segmented-tabs";
+    tabs.setAttribute("role", "tablist");
+
+    const catTab = document.createElement("button");
+    catTab.type = "button";
+    catTab.role = "tab";
+    catTab.className = "segmented-tab" + (state.taxonomy.tab === "category" ? " active" : "");
+    catTab.setAttribute("aria-selected", String(state.taxonomy.tab === "category"));
+    catTab.textContent = `Category (${state.taxonomy.categories.length})`;
+    catTab.addEventListener("click", () => {
+      state.taxonomy.tab = "category";
+      renderDetail();
+    });
+
+    const tagTab = document.createElement("button");
+    tagTab.type = "button";
+    tagTab.role = "tab";
+    tagTab.className = "segmented-tab" + (state.taxonomy.tab === "tag" ? " active" : "");
+    tagTab.setAttribute("aria-selected", String(state.taxonomy.tab === "tag"));
+    tagTab.textContent = `Tags (${state.taxonomy.tags.length})`;
+    tagTab.addEventListener("click", () => {
+      state.taxonomy.tab = "tag";
+      renderDetail();
+    });
+
+    tabs.appendChild(catTab);
+    tabs.appendChild(tagTab);
+    container.appendChild(tabs);
+
+    // Search + Sort toolbar
+    const toolbar = document.createElement("div");
+    toolbar.className = "browser-toolbar";
+
+    const searchInput = document.createElement("input");
+    searchInput.type = "search";
+    searchInput.className = "text-input browser-search";
+    searchInput.placeholder =
+      state.taxonomy.tab === "category" ? "Search categories..." : "Search tags...";
+    searchInput.value = state.taxonomy.search;
+
+    const sortSelect = document.createElement("select");
+    sortSelect.className = "browser-sort";
+    sortSelect.setAttribute("aria-label", "Sort order");
+    sortSelect.innerHTML = `
+      <option value="recent">Most Recent</option>
+      <option value="oldest">Oldest</option>
+      <option value="alpha_asc">Alphabetical (A–Z)</option>
+      <option value="alpha_desc">Alphabetical (Z–A)</option>
+    `;
+    sortSelect.value = state.taxonomy.sort;
+
+    toolbar.appendChild(searchInput);
+    toolbar.appendChild(sortSelect);
+    container.appendChild(toolbar);
+
+    const listEl = document.createElement("div");
+    listEl.className = "taxonomy-list";
+    container.appendChild(listEl);
+
+    const renderList = () => {
+      listEl.innerHTML = "";
+      const kind = state.taxonomy.tab;
+      const source = kind === "category" ? state.taxonomy.categories : state.taxonomy.tags;
+      const q = state.taxonomy.search.trim().toLowerCase();
+      const filtered = q
+        ? source.filter((entry) => entry.name.toLowerCase().includes(q))
+        : source;
+      const sorted = sortTaxonomyEntries(filtered, state.taxonomy.sort);
+
+      if (!sorted.length) {
+        listEl.innerHTML = `<p class="page-subtitle">No matching ${kind === "category" ? "categories" : "tags"} found.</p>`;
+        return;
+      }
+
+      for (const entry of sorted) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "taxonomy-card";
+        const displayName = kind === "tag" ? `#${entry.name}` : entry.name;
+        card.innerHTML = `
+          <div class="taxonomy-card-top">
+            <span class="taxonomy-card-name">${escapeHtml(displayName)}</span>
+            <span class="taxonomy-count-badge">${entry.count} ${entry.count === 1 ? "item" : "items"}</span>
+          </div>
+          <div class="taxonomy-dates">
+            <span>First added: ${escapeHtml(formatLongDate(entry.first_date))}</span>
+            <span>Most recent: ${escapeHtml(formatLongDate(entry.last_date))}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openTaxonomyItems(kind, entry.name));
+        listEl.appendChild(card);
+      }
+    };
+
+    searchInput.addEventListener("input", () => {
+      state.taxonomy.search = searchInput.value;
+      renderList();
+    });
+
+    sortSelect.addEventListener("change", () => {
+      state.taxonomy.sort = sortSelect.value;
+      renderList();
+    });
+
+    renderList();
+  }
+
+  function renderTaxonomyItemsView(container) {
+    const kind = state.taxonomy.selectedKind || "category";
+    const value = state.taxonomy.selectedValue || "";
+
+    const backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "inline-back-btn";
+    backBtn.textContent = "‹ Back";
+    backBtn.addEventListener("click", () => openTaxonomyPage(kind));
+    container.appendChild(backBtn);
+
+    const header = document.createElement("div");
+    header.className = "page-header";
+    const displayTitle = kind === "tag" ? `#${value}` : value;
+    const kindLabel = kind === "tag" ? "Tag" : "Category";
+    const total = state.taxonomy.items.length;
+    header.innerHTML = `
+      <h1 class="page-title">${escapeHtml(displayTitle)}</h1>
+      <p class="page-subtitle">${kindLabel} • ${total} ${total === 1 ? "item" : "items"}</p>
+    `;
+    container.appendChild(header);
+
+    // Search + Sort toolbar
+    const toolbar = document.createElement("div");
+    toolbar.className = "browser-toolbar";
+
+    const searchInput = document.createElement("input");
+    searchInput.type = "search";
+    searchInput.className = "text-input browser-search";
+    searchInput.placeholder = "Search items...";
+    searchInput.value = state.taxonomy.itemsSearch;
+
+    const sortSelect = document.createElement("select");
+    sortSelect.className = "browser-sort";
+    sortSelect.setAttribute("aria-label", "Sort items");
+    sortSelect.innerHTML = `
+      <option value="recent">Most Recent</option>
+      <option value="oldest">Oldest</option>
+      <option value="alpha_asc">Alphabetical (A–Z)</option>
+      <option value="alpha_desc">Alphabetical (Z–A)</option>
+    `;
+    sortSelect.value = state.taxonomy.itemsSort;
+
+    toolbar.appendChild(searchInput);
+    toolbar.appendChild(sortSelect);
+    container.appendChild(toolbar);
+
+    const listEl = document.createElement("div");
+    listEl.className = "taxonomy-list";
+    container.appendChild(listEl);
+
+    const renderList = () => {
+      listEl.innerHTML = "";
+      const q = state.taxonomy.itemsSearch.trim().toLowerCase();
+      const filtered = q
+        ? state.taxonomy.items.filter(
+            (it) =>
+              it.name.toLowerCase().includes(q) ||
+              (it.briefing_date && formatLongDate(it.briefing_date).toLowerCase().includes(q))
+          )
+        : state.taxonomy.items;
+      const sorted = sortTaxonomyItems(filtered, state.taxonomy.itemsSort);
+
+      if (!sorted.length) {
+        listEl.innerHTML = `<p class="page-subtitle">No matching items found.</p>`;
+        return;
+      }
+
+      for (const item of sorted) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "taxonomy-card";
+        card.innerHTML = `
+          <div class="taxonomy-card-top">
+            <span class="taxonomy-card-name">${escapeHtml(item.name)}</span>
+          </div>
+          <div class="taxonomy-dates">
+            <span>Added: ${escapeHtml(formatLongDate(item.briefing_date))}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openDateAndItem(item.briefing_date, item.id));
+        listEl.appendChild(card);
+      }
+    };
+
+    searchInput.addEventListener("input", () => {
+      state.taxonomy.itemsSearch = searchInput.value;
+      renderList();
+    });
+
+    sortSelect.addEventListener("change", () => {
+      state.taxonomy.itemsSort = sortSelect.value;
+      renderList();
+    });
+
+    renderList();
   }
 
   function renderSettingsView(container) {

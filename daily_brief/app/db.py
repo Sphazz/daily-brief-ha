@@ -519,6 +519,108 @@ class Database:
             "chapters": chapters,
         }
 
+    def get_taxonomy_summary(self) -> dict[str, list[dict[str, Any]]]:
+        """Aggregate all unique categories and tags across all briefings with count, first_date, last_date."""
+        with closing(self._connect()) as conn:
+            rows = conn.execute(
+                "SELECT briefing_date, category, tags_json FROM items"
+            ).fetchall()
+
+        cat_stats: dict[str, dict[str, Any]] = {}
+        tag_stats: dict[str, dict[str, Any]] = {}
+
+        for row in rows:
+            bdate = str(row["briefing_date"] or "")
+            cat = str(row["category"] or "").strip()
+            if cat:
+                st = cat_stats.get(cat)
+                if st is None:
+                    cat_stats[cat] = {
+                        "name": cat,
+                        "count": 1,
+                        "first_date": bdate,
+                        "last_date": bdate,
+                    }
+                else:
+                    st["count"] += 1
+                    if bdate and bdate < st["first_date"]:
+                        st["first_date"] = bdate
+                    if bdate and bdate > st["last_date"]:
+                        st["last_date"] = bdate
+
+            try:
+                item_tags = json.loads(row["tags_json"] or "[]")
+            except Exception:
+                item_tags = []
+            for raw_tag in item_tags:
+                tag = str(raw_tag or "").strip()
+                if not tag:
+                    continue
+                st = tag_stats.get(tag)
+                if st is None:
+                    tag_stats[tag] = {
+                        "name": tag,
+                        "count": 1,
+                        "first_date": bdate,
+                        "last_date": bdate,
+                    }
+                else:
+                    st["count"] += 1
+                    if bdate and bdate < st["first_date"]:
+                        st["first_date"] = bdate
+                    if bdate and bdate > st["last_date"]:
+                        st["last_date"] = bdate
+
+        def _sort_recent(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            return sorted(entries, key=lambda e: (e["last_date"], e["name"].lower()), reverse=True)
+
+        return {
+            "categories": _sort_recent(list(cat_stats.values())),
+            "tags": _sort_recent(list(tag_stats.values())),
+        }
+
+    def get_items_by_taxonomy(self, kind: str, value: str) -> list[dict[str, Any]]:
+        """Return all items across all dates matching a category or tag."""
+        with closing(self._connect()) as conn:
+            if kind == "category":
+                rows = conn.execute(
+                    """
+                    SELECT id, briefing_date, position, name, category, tags_json, summary, start_ms, end_ms
+                    FROM items
+                    WHERE category = ?
+                    ORDER BY briefing_date DESC, position ASC
+                    """,
+                    (value,),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    """
+                    SELECT id, briefing_date, position, name, category, tags_json, summary, start_ms, end_ms
+                    FROM items
+                    ORDER BY briefing_date DESC, position ASC
+                    """
+                ).fetchall()
+
+        results: list[dict[str, Any]] = []
+        for row in rows:
+            item_tags = json.loads(row["tags_json"] or "[]")
+            if kind == "tag" and value not in item_tags:
+                continue
+            results.append(
+                {
+                    "id": row["id"],
+                    "briefing_date": row["briefing_date"],
+                    "position": row["position"],
+                    "name": row["name"],
+                    "category": row["category"],
+                    "tags": item_tags,
+                    "summary": row["summary"],
+                    "start_ms": row["start_ms"],
+                    "end_ms": row["end_ms"],
+                }
+            )
+        return results
+
     def prune_old_mp3s(self) -> list[str]:
         """Enforce mp3_retention setting (keep newest N MP3s, or All)."""
         retention = self.get_setting("mp3_retention", "30")
