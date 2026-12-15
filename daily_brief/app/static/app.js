@@ -458,7 +458,7 @@
     actionBtn.type = "button";
     actionBtn.className = "btn-primary-lg";
     if (briefing.has_mp3) {
-      actionBtn.textContent = isThisPlaying ? "Pause ❚❚" : "Play ►";
+      actionBtn.textContent = isThisPlaying ? "Pause ❚❚" : "Play ▶\uFE0E";
       actionBtn.addEventListener("click", () => togglePlayFullBriefing(briefing));
     } else {
       actionBtn.textContent = "Download";
@@ -602,7 +602,7 @@
     playBtn.type = "button";
     playBtn.className = "btn-primary";
     if (briefing.has_mp3) {
-      playBtn.textContent = isPlayingThisItem ? "Pause ❚❚" : "Play ►";
+      playBtn.textContent = isPlayingThisItem ? "Pause ❚❚" : "Play ▶\uFE0E";
       playBtn.addEventListener("click", () => togglePlayItem(briefing, itemIndex));
     } else {
       playBtn.textContent = "Download MP3";
@@ -778,7 +778,7 @@
         playMini.type = "button";
         playMini.className = "btn-tonal";
         playMini.style.alignSelf = "flex-start";
-        playMini.textContent = "Play ►";
+        playMini.textContent = "Play ▶\uFE0E";
         playMini.addEventListener("click", (e) => {
           e.stopPropagation();
           togglePlayItem(briefing, itemIdx);
@@ -1208,13 +1208,13 @@
     const b = state.player.briefing;
     if (!b) {
       el.playerPlayBtn.disabled = true;
-      el.playerPlayIcon.textContent = "►";
+      el.playerPlayIcon.textContent = "▶\uFE0E";
       el.playerModeBadge.hidden = true;
       return;
     }
 
     el.playerPlayBtn.disabled = false;
-    el.playerPlayIcon.textContent = el.audio.paused ? "►" : "❚❚";
+    el.playerPlayIcon.textContent = el.audio.paused ? "▶\uFE0E" : "❚❚";
 
     const currentSec = el.audio.currentTime || 0;
     const currentMs = currentSec * 1000;
