@@ -1304,7 +1304,40 @@
     }
     form.appendChild(retCard);
 
-    // Card 4: Appearance
+    // Card 4: Podcast RSS Feed (Android Auto / Pocket Casts / AntennaPod)
+    let podcastEnabled = s.podcast_enabled === "true";
+    const podcastCard = document.createElement("section");
+    podcastCard.className = "card";
+    podcastCard.innerHTML = `
+      <h2 class="card-title">Podcast RSS Feed (Android Auto / Pocket Casts)</h2>
+      <p class="field-hint">Publishes a private RSS feed with ID3 &amp; JSON chapters to Home Assistant's <code>/local/</code> folder (accessible via Nabu Casa Cloud) so you can browse dates and skip chapters natively in Pocket Casts or AntennaPod on Android Auto.</p>
+      <div class="settings-actions">
+        <button id="podcastOffBtn" type="button" class="retention-chip ${!podcastEnabled ? "selected" : ""}">Disabled</button>
+        <button id="podcastOnBtn" type="button" class="retention-chip ${podcastEnabled ? "selected" : ""}">Enabled</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="podcast_base_url">Home Assistant / Nabu Casa URL</label>
+        <input id="podcast_base_url" class="text-input" type="url" value="${escapeHtml(s.podcast_base_url || "")}" placeholder="https://xxxx.ui.nabu.casa" />
+        <p class="field-hint">Your external Home Assistant URL (no trailing slash).</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="podcast_title">Podcast Title</label>
+        <input id="podcast_title" class="text-input" type="text" value="${escapeHtml(s.podcast_title || "Daily Brief")}" placeholder="Daily Brief" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="podcast_feed_url">Private RSS Feed URL</label>
+        <input id="podcast_feed_url" class="text-input" type="text" readonly value="${escapeHtml(s.podcast_feed_url || "")}" placeholder="Enable &amp; save your Nabu Casa URL to generate" />
+        <p class="field-hint">For Pocket Casts, submit this URL as <strong>Private</strong> at <code>pocketcasts.com/submit/</code>, or paste directly into AntennaPod.</p>
+      </div>
+      <div class="settings-actions">
+        <button id="copyFeedUrlBtn" class="btn-tonal" type="button">Copy RSS URL</button>
+        <button id="rebuildFeedBtn" class="btn-outlined" type="button">Rebuild Feed</button>
+        <button id="rotateFeedBtn" class="btn-outlined" type="button">Regenerate Secret URL</button>
+      </div>
+    `;
+    form.appendChild(podcastCard);
+
+    // Card 5: Appearance
     const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
     const themeCard = document.createElement("section");
     themeCard.className = "card";
@@ -1336,6 +1369,65 @@
     const timeoutVal = form.querySelector("#retriesTimeoutVal");
     timeoutSlider.addEventListener("input", () => {
       timeoutVal.textContent = `${timeoutSlider.value} min`;
+    });
+
+    // Wire podcast toggle & buttons
+    const podcastOffBtn = form.querySelector("#podcastOffBtn");
+    const podcastOnBtn = form.querySelector("#podcastOnBtn");
+    const updatePodcastToggleUI = () => {
+      podcastOffBtn.classList.toggle("selected", !podcastEnabled);
+      podcastOnBtn.classList.toggle("selected", podcastEnabled);
+    };
+    podcastOffBtn.addEventListener("click", () => {
+      podcastEnabled = false;
+      updatePodcastToggleUI();
+    });
+    podcastOnBtn.addEventListener("click", () => {
+      podcastEnabled = true;
+      updatePodcastToggleUI();
+    });
+
+    form.querySelector("#copyFeedUrlBtn").addEventListener("click", async () => {
+      const urlVal = form.querySelector("#podcast_feed_url").value.trim();
+      if (!urlVal) {
+        showToast("Enter your Nabu Casa URL and click Save Settings first.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(urlVal);
+        showToast("Private RSS Feed URL copied!");
+      } catch (_) {
+        const inp = form.querySelector("#podcast_feed_url");
+        inp.select();
+        document.execCommand("copy");
+        showToast("Private RSS Feed URL copied!");
+      }
+    });
+
+    form.querySelector("#rebuildFeedBtn").addEventListener("click", async () => {
+      try {
+        const res = await apiFetch("/podcast/rebuild", { method: "POST" });
+        if (res.warning) {
+          showToast(res.warning);
+        } else if (!res.enabled) {
+          showToast("Enable Podcast RSS Feed and save settings first.");
+        } else {
+          showToast(`RSS feed rebuilt (${res.episodes} episode${res.episodes === 1 ? "" : "s"}).`);
+        }
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    form.querySelector("#rotateFeedBtn").addEventListener("click", async () => {
+      try {
+        const res = await apiFetch("/podcast/rotate", { method: "POST" });
+        await loadSettings();
+        showToast("Secret RSS URL regenerated!");
+        renderDetail();
+      } catch (err) {
+        showToast(err.message);
+      }
     });
 
     // Wire theme buttons inside Settings
@@ -1436,6 +1528,9 @@
         num_retries: Number(retriesSlider.value),
         retries_timeout: Number(timeoutSlider.value),
         mp3_retention: selectedRetention,
+        podcast_enabled: podcastEnabled ? "true" : "false",
+        podcast_base_url: form.querySelector("#podcast_base_url").value.trim(),
+        podcast_title: form.querySelector("#podcast_title").value.trim() || "Daily Brief",
       };
       try {
         state.settings = await apiFetch("/settings", {
@@ -1621,6 +1716,20 @@
       title = chapter.name;
     }
     setMarqueeTitle(title);
+
+    // Update OS lock screen / Bluetooth / Media Session metadata
+    if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title,
+          artist: "Daily Brief",
+          album: formatLongDate(b.date),
+        });
+        navigator.mediaSession.playbackState = el.audio.paused ? "paused" : "playing";
+      } catch (_) {
+        // Ignore if unsupported
+      }
+    }
 
     // Chapter label between times
     if (chapter) {
@@ -1810,6 +1919,31 @@
     el.skipBackBtn.addEventListener("click", () => skipSeconds(-10));
     el.skipFwdBtn.addEventListener("click", () => skipSeconds(10));
     el.nextChapterBtn.addEventListener("click", () => jumpChapter(1));
+
+    // Wire Media Session API for lock-screen, Bluetooth & steering-wheel controls
+    if ("mediaSession" in navigator) {
+      const bindAction = (action, fn) => {
+        try {
+          navigator.mediaSession.setActionHandler(action, fn);
+        } catch (_) {
+          // Action not supported on this browser
+        }
+      };
+      bindAction("play", () => {
+        if (state.player.briefing) el.audio.play().catch(() => {});
+      });
+      bindAction("pause", () => el.audio.pause());
+      bindAction("previoustrack", () => jumpChapter(-1));
+      bindAction("nexttrack", () => jumpChapter(1));
+      bindAction("seekbackward", (d) => skipSeconds(-(d && d.seekOffset ? d.seekOffset : 10)));
+      bindAction("seekforward", (d) => skipSeconds(d && d.seekOffset ? d.seekOffset : 10));
+      bindAction("seekto", (d) => {
+        if (d && Number.isFinite(d.seekTime)) {
+          el.audio.currentTime = Math.max(0, d.seekTime);
+          syncPlayerUI();
+        }
+      });
+    }
 
     // Pointer scrubbing on seekbar
     el.seekbarTrack.addEventListener("pointerdown", (e) => {

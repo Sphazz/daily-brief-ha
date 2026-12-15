@@ -30,6 +30,10 @@ DEFAULT_SETTINGS: dict[str, str] = {
     "last_sync_status": "never",
     "last_sync_time": "",
     "last_sync_message": "Not synced yet.",
+    "podcast_enabled": "false",
+    "podcast_base_url": "",
+    "podcast_token": "",
+    "podcast_title": "Daily Brief",
 }
 
 
@@ -174,6 +178,10 @@ class Database:
             elif key == "schedule_time":
                 if not re.match(r"^\d{2}:\d{2}$", sval):
                     continue
+            elif key == "podcast_enabled":
+                sval = "true" if sval.lower() in ("true", "1", "yes", "on") else "false"
+            elif key == "podcast_base_url":
+                sval = sval.rstrip("/")
             clean[key] = sval
 
         if clean:

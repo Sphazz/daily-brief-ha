@@ -20,6 +20,7 @@ from .gdrive import (
     exchange_code_for_refresh_token,
 )
 from .ha_cast import CastError, HomeAssistantCaster
+from .podcast_feed import PodcastFeedManager
 from .scheduler import BriefingScheduler
 
 logging.basicConfig(
@@ -52,7 +53,9 @@ def _resolve_paths() -> tuple[Path, str]:
     return data_dir / "daily_brief.db", default_storage
 
 
-def _sanitize_settings_for_client(settings: dict[str, str]) -> dict[str, Any]:
+def _sanitize_settings_for_client(
+    settings: dict[str, str], podcast: PodcastFeedManager | None = None
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(settings)
     has_secret = bool(settings.get("gdrive_client_secret"))
     has_refresh = bool(settings.get("gdrive_refresh_token"))
@@ -61,6 +64,8 @@ def _sanitize_settings_for_client(settings: dict[str, str]) -> dict[str, Any]:
     # Don't expose raw secrets back to browser; allow blank to keep existing
     out["gdrive_client_secret"] = ""
     out["gdrive_refresh_token"] = ""
+    if podcast is not None:
+        out["podcast_feed_url"] = podcast.get_feed_url()
     return out
 
 
@@ -137,8 +142,10 @@ async def handle_download_mp3(request: web.Request) -> web.Response:
     if not DATE_RE.match(date_str):
         return web.json_response({"error": "Invalid date format."}, status=400)
     drive: GoogleDriveClient = request.app["drive"]
+    podcast: PodcastFeedManager = request.app["podcast"]
     try:
         result = await drive.download_mp3_for_date(date_str)
+        podcast.rebuild_feed()
         return web.json_response(result)
     except GoogleDriveError as exc:
         return web.json_response({"error": str(exc)}, status=400)
@@ -149,11 +156,13 @@ async def handle_download_mp3(request: web.Request) -> web.Response:
 
 async def handle_get_settings(request: web.Request) -> web.Response:
     db: Database = request.app["db"]
-    return web.json_response(_sanitize_settings_for_client(db.get_settings()))
+    podcast: PodcastFeedManager = request.app["podcast"]
+    return web.json_response(_sanitize_settings_for_client(db.get_settings(), podcast))
 
 
 async def handle_update_settings(request: web.Request) -> web.Response:
     db: Database = request.app["db"]
+    podcast: PodcastFeedManager = request.app["podcast"]
     try:
         body = await request.json()
     except Exception:
@@ -177,9 +186,16 @@ async def handle_update_settings(request: web.Request) -> web.Response:
         imported = db.scan_storage_folder()
 
     pruned = db.prune_old_mp3s()
-    resp = _sanitize_settings_for_client(updated)
+    if updated.get("podcast_enabled") == "true":
+        podcast_info = podcast.rebuild_feed()
+    else:
+        podcast.cleanup_disabled()
+        podcast_info = {"enabled": False, "episodes": 0, "feed_url": ""}
+
+    resp = _sanitize_settings_for_client(updated, podcast)
     resp["imported_dates"] = imported
     resp["pruned_mp3s"] = pruned
+    resp["podcast"] = podcast_info
     return web.json_response(resp)
 
 
@@ -251,6 +267,7 @@ async def handle_gdrive_test(request: web.Request) -> web.Response:
 async def handle_sync_now(request: web.Request) -> web.Response:
     db: Database = request.app["db"]
     drive: GoogleDriveClient = request.app["drive"]
+    podcast: PodcastFeedManager = request.app["podcast"]
     try:
         body = await request.json()
     except Exception:
@@ -264,6 +281,7 @@ async def handle_sync_now(request: web.Request) -> web.Response:
             res = await drive.download_briefing_for_date(today_str)
             if res.get("found"):
                 db.set_sync_status("success", f"Downloaded {today_str} briefing.")
+                podcast.rebuild_feed()
             else:
                 missing = ", ".join(res.get("missing") or [])
                 db.set_sync_status("not_found", f"Today's files not ready yet. Missing: {missing}")
@@ -276,6 +294,7 @@ async def handle_sync_now(request: web.Request) -> web.Response:
                 f"Sync complete. Imported {len(imp)} briefing(s) ({res.get('remote_count', 0)} found on Drive)."
             )
             db.set_sync_status("success", msg)
+            podcast.rebuild_feed()
             return web.json_response(res)
     except GoogleDriveError as exc:
         db.set_sync_status("error", str(exc))
@@ -288,14 +307,32 @@ async def handle_sync_now(request: web.Request) -> web.Response:
 
 async def handle_scan_local(request: web.Request) -> web.Response:
     db: Database = request.app["db"]
+    podcast: PodcastFeedManager = request.app["podcast"]
     imported = db.scan_storage_folder()
     pruned = db.prune_old_mp3s()
+    podcast.rebuild_feed()
     return web.json_response(
         {
             "ok": True,
             "imported": imported,
             "pruned": pruned,
             "total": len(db.list_briefings()),
+        }
+    )
+
+
+async def handle_podcast_rebuild(request: web.Request) -> web.Response:
+    podcast: PodcastFeedManager = request.app["podcast"]
+    return web.json_response(podcast.rebuild_feed())
+
+
+async def handle_podcast_rotate(request: web.Request) -> web.Response:
+    podcast: PodcastFeedManager = request.app["podcast"]
+    podcast.rotate_token()
+    return web.json_response(
+        {
+            "ok": True,
+            "feed_url": podcast.get_feed_url(),
         }
     )
 
@@ -381,9 +418,13 @@ async def handle_health(request: web.Request) -> web.Response:
 
 async def _on_startup(app: web.Application) -> None:
     db: Database = app["db"]
+    podcast: PodcastFeedManager = app["podcast"]
     imported = db.scan_storage_folder()
     if imported:
         logger.info("Scanned local folder and loaded %d briefing(s): %s", len(imported), imported)
+    if db.get_setting("podcast_enabled", "false") == "true":
+        info = podcast.rebuild_feed()
+        logger.info("Podcast RSS feed ready (%d episode(s)).", info.get("episodes", 0))
     scheduler: BriefingScheduler = app["scheduler"]
     scheduler.start()
 
@@ -398,12 +439,14 @@ def create_app() -> web.Application:
     db = Database(db_path, default_storage_path=default_storage)
     drive = GoogleDriveClient(db)
     caster = HomeAssistantCaster(db)
-    scheduler = BriefingScheduler(db, drive)
+    podcast = PodcastFeedManager(db, fallback_www_root=db_path.parent / "www")
+    scheduler = BriefingScheduler(db, drive, podcast=podcast)
 
     app = web.Application()
     app["db"] = db
     app["drive"] = drive
     app["caster"] = caster
+    app["podcast"] = podcast
     app["scheduler"] = scheduler
 
     app.on_startup.append(_on_startup)
@@ -424,6 +467,9 @@ def create_app() -> web.Application:
     app.router.add_get("/api/cast/devices", handle_cast_devices)
     app.router.add_post("/api/cast/play", handle_cast_play)
     app.router.add_post("/api/cast/control", handle_cast_control)
+
+    app.router.add_post("/api/podcast/rebuild", handle_podcast_rebuild)
+    app.router.add_post("/api/podcast/rotate", handle_podcast_rotate)
 
     app.router.add_get("/api/settings", handle_get_settings)
     app.router.add_put("/api/settings", handle_update_settings)

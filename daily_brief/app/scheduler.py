@@ -8,14 +8,21 @@ from datetime import datetime
 
 from .db import Database
 from .gdrive import GoogleDriveClient, GoogleDriveError
+from .podcast_feed import PodcastFeedManager
 
 logger = logging.getLogger(__name__)
 
 
 class BriefingScheduler:
-    def __init__(self, db: Database, drive: GoogleDriveClient) -> None:
+    def __init__(
+        self,
+        db: Database,
+        drive: GoogleDriveClient,
+        podcast: PodcastFeedManager | None = None,
+    ) -> None:
         self.db = db
         self.drive = drive
+        self.podcast = podcast
         self._task: asyncio.Task[None] | None = None
         self._active_run: asyncio.Task[None] | None = None
         self._last_triggered_date: str | None = None
@@ -87,6 +94,11 @@ class BriefingScheduler:
             try:
                 result = await self.drive.download_briefing_for_date(date_str)
                 if result.get("found"):
+                    if self.podcast is not None:
+                        try:
+                            self.podcast.rebuild_feed()
+                        except Exception as exc:
+                            logger.warning("Failed to rebuild podcast feed after sync: %s", exc)
                     pruned = result.get("pruned") or []
                     msg = f"Downloaded {date_str} briefing (JSON + MP3)."
                     if pruned:
