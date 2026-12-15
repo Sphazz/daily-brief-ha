@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.1
+- **[Added]** Category & Tags browser page below Today with Category/Tags tabs, search, sorting (Most Recent, Oldest, A–Z, Z–A), item counts, first/most-recent dates, and item drill-down.
+- **[Added]** Cast button next to the light/dark mode toggle to cast audio to nearby castable devices (Remote Playback API / AirPlay).
+- **[Changed]** Updated title bar app icon to 📰.
+- **[Changed]** Replaced play icon with ▶ across the audio player and item buttons.
+- **[Fixed]** Audio player title marquee scrolling and conditional edge fade gradient (only shown when text overflows and scrolls, updating dynamically on chapter/title changes).
+- **[Fixed]** Centered app icon and light/dark mode toggle icon within circles on mobile.
+- **[Fixed]** Kept Play/Pause button width consistent on Today and Item views.
+
+## 1.0.0
+- Initial release of Daily Brief for Home Assistant.

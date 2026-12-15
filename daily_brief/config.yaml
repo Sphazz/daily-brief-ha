@@ -1,8 +1,8 @@
 name: Daily Brief
-version: "1.0.0"
+version: "1.0.1"
 slug: daily_brief
 description: View daily briefings from Google Drive and play ID3-chaptered MP3 audio with a Material You interface.
-url: https://github.com/YOUR_USERNAME/daily-brief-ha
+url: https://github.com/Sphazz/daily-brief-ha
 arch:
   - aarch64
   - amd64
