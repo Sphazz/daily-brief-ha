@@ -456,7 +456,7 @@
 
     const actionBtn = document.createElement("button");
     actionBtn.type = "button";
-    actionBtn.className = "btn-primary-lg";
+    actionBtn.className = "btn-primary-lg btn-play-toggle";
     if (briefing.has_mp3) {
       actionBtn.textContent = isThisPlaying ? "Pause ❚❚" : "Play ▶\uFE0E";
       actionBtn.addEventListener("click", () => togglePlayFullBriefing(briefing));
@@ -600,7 +600,7 @@
 
     const playBtn = document.createElement("button");
     playBtn.type = "button";
-    playBtn.className = "btn-primary";
+    playBtn.className = "btn-primary btn-play-toggle";
     if (briefing.has_mp3) {
       playBtn.textContent = isPlayingThisItem ? "Pause ❚❚" : "Play ▶\uFE0E";
       playBtn.addEventListener("click", () => togglePlayItem(briefing, itemIndex));

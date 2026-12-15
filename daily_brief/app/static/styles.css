@@ -501,6 +501,14 @@ a {
   cursor: not-allowed;
 }
 
+.btn-primary-lg.btn-play-toggle {
+  min-width: 162px;
+}
+
+.btn-primary.btn-play-toggle {
+  min-width: 132px;
+}
+
 .btn-tonal {
   display: inline-flex;
   align-items: center;
