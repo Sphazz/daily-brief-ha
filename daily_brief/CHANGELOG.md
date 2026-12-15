@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- **[Fixed]** Casting on mobile (HA Companion App) and desktop Ingress by switching to Home Assistant's native `media_player` API (`homeassistant_api: true` + `/media` mount) with an in-app Material You Cast Device Picker modal (play/pause/stop & resume from current timestamp).
+
 ## 1.0.1
 - **[Added]** Category & Tags browser page below Today with Category/Tags tabs, search, sorting (Most Recent, Oldest, A–Z, Z–A), item counts, first/most-recent dates, and item drill-down.
 - **[Added]** Cast button next to the light/dark mode toggle to cast audio to nearby castable devices (Remote Playback API / AirPlay).
