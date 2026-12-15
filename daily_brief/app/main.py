@@ -19,6 +19,7 @@ from .gdrive import (
     build_oauth_authorize_url,
     exchange_code_for_refresh_token,
 )
+from .ha_cast import CastError, HomeAssistantCaster
 from .scheduler import BriefingScheduler
 
 logging.basicConfig(
@@ -314,6 +315,63 @@ async def handle_taxonomy_items(request: web.Request) -> web.Response:
     return web.json_response({"kind": kind, "value": value, "items": items})
 
 
+async def handle_cast_devices(request: web.Request) -> web.Response:
+    caster: HomeAssistantCaster = request.app["caster"]
+    try:
+        return web.json_response(await caster.list_devices())
+    except CastError as exc:
+        return web.json_response({"available": False, "error": str(exc), "devices": []}, status=400)
+    except Exception as exc:
+        logger.exception("Error listing HA cast devices")
+        return web.json_response({"available": False, "error": str(exc), "devices": []}, status=500)
+
+
+async def handle_cast_play(request: web.Request) -> web.Response:
+    caster: HomeAssistantCaster = request.app["caster"]
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"error": "Invalid JSON body."}, status=400)
+
+    entity_id = str(body.get("entity_id") or "").strip()
+    date_str = str(body.get("date") or "").strip()
+    position = float(body.get("position_seconds") or 0)
+    title = str(body.get("title") or "").strip()
+
+    if not entity_id or not DATE_RE.match(date_str):
+        return web.json_response({"error": "entity_id and valid date are required."}, status=400)
+    try:
+        result = await caster.play(entity_id, date_str, position_seconds=position, title=title)
+        return web.json_response(result)
+    except CastError as exc:
+        return web.json_response({"error": str(exc)}, status=400)
+    except Exception as exc:
+        logger.exception("Error casting to %s", entity_id)
+        return web.json_response({"error": str(exc)}, status=500)
+
+
+async def handle_cast_control(request: web.Request) -> web.Response:
+    caster: HomeAssistantCaster = request.app["caster"]
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"error": "Invalid JSON body."}, status=400)
+
+    entity_id = str(body.get("entity_id") or "").strip()
+    action = str(body.get("action") or "").strip()
+    position = body.get("position_seconds")
+    if not entity_id or not action:
+        return web.json_response({"error": "entity_id and action are required."}, status=400)
+    try:
+        result = await caster.control(entity_id, action, position_seconds=position)
+        return web.json_response(result)
+    except CastError as exc:
+        return web.json_response({"error": str(exc)}, status=400)
+    except Exception as exc:
+        logger.exception("Error controlling cast device %s", entity_id)
+        return web.json_response({"error": str(exc)}, status=500)
+
+
 async def handle_health(request: web.Request) -> web.Response:
     return web.json_response({"status": "ok"})
 
@@ -339,11 +397,13 @@ def create_app() -> web.Application:
     db_path, default_storage = _resolve_paths()
     db = Database(db_path, default_storage_path=default_storage)
     drive = GoogleDriveClient(db)
+    caster = HomeAssistantCaster(db)
     scheduler = BriefingScheduler(db, drive)
 
     app = web.Application()
     app["db"] = db
     app["drive"] = drive
+    app["caster"] = caster
     app["scheduler"] = scheduler
 
     app.on_startup.append(_on_startup)
@@ -360,6 +420,10 @@ def create_app() -> web.Application:
 
     app.router.add_get("/api/taxonomy", handle_taxonomy_summary)
     app.router.add_get("/api/taxonomy/items", handle_taxonomy_items)
+
+    app.router.add_get("/api/cast/devices", handle_cast_devices)
+    app.router.add_post("/api/cast/play", handle_cast_play)
+    app.router.add_post("/api/cast/control", handle_cast_control)
 
     app.router.add_get("/api/settings", handle_get_settings)
     app.router.add_put("/api/settings", handle_update_settings)

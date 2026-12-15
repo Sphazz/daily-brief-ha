@@ -37,6 +37,13 @@
       itemsSearch: "",
     },
 
+    cast: {
+      activeEntityId: null,
+      activeName: "",
+      devices: [],
+      haAvailable: false,
+    },
+
     settings: null,
     oauthAuthUrl: "",
 
@@ -60,6 +67,9 @@
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeToggleIcon: document.getElementById("themeToggleIcon"),
     castBtn: document.getElementById("castBtn"),
+    castModal: document.getElementById("castModal"),
+    castModalCloseBtn: document.getElementById("castModalCloseBtn"),
+    castModalBody: document.getElementById("castModalBody"),
     toast: document.getElementById("toast"),
 
     audioPlayer: document.getElementById("audioPlayer"),
@@ -1857,70 +1867,207 @@
     });
   }
 
-  // ── Audio Casting (Remote Playback API / AirPlay) ────────────────────────
+  // ── Audio Casting (Home Assistant media_player + Browser Fallback) ───────
 
-  function initCastSupport() {
+  function closeCastModal() {
+    if (el.castModal) el.castModal.hidden = true;
+  }
+
+  function getBriefingForCasting() {
+    if (state.player.briefing && state.player.briefing.has_mp3) {
+      return state.player.briefing;
+    }
+    if (state.currentBriefing && state.currentBriefing.has_mp3) {
+      return state.currentBriefing;
+    }
+    return null;
+  }
+
+  function updateCastButtonState() {
     if (!el.castBtn) return;
+    const active = Boolean(state.cast.activeEntityId);
+    el.castBtn.classList.toggle("casting", active);
+    el.castBtn.title = active
+      ? `Casting to ${state.cast.activeName}`
+      : "Cast audio to nearby device";
+  }
 
-    if (el.audio.remote) {
-      el.audio.disableRemotePlayback = false;
-      el.audio.remote.addEventListener("connecting", () => {
-        el.castBtn.classList.add("casting");
-        showToast("Connecting to cast device...");
-      });
-      el.audio.remote.addEventListener("connect", () => {
-        el.castBtn.classList.add("casting");
-        el.castBtn.title = "Connected to cast device";
-        showToast("Casting audio to remote device.");
-      });
-      el.audio.remote.addEventListener("disconnect", () => {
-        el.castBtn.classList.remove("casting");
-        el.castBtn.title = "Cast audio to nearby device";
-        showToast("Disconnected from cast device.");
-      });
+  async function renderCastModalBody() {
+    const body = el.castModalBody;
+    body.innerHTML = `<p class="page-subtitle">Searching for Home Assistant media players...</p>`;
+
+    let resp;
+    try {
+      resp = await apiFetch("/cast/devices");
+      state.cast.haAvailable = !!resp.available;
+      state.cast.devices = resp.devices || [];
+    } catch (err) {
+      state.cast.haAvailable = false;
+      state.cast.devices = [];
+      resp = { available: false, reason: err.message, devices: [] };
     }
 
-    el.castBtn.addEventListener("click", async () => {
-      // If no audio is loaded yet, load the currently viewed briefing's MP3 if available
-      if (!state.player.briefing) {
-        if (state.currentBriefing && state.currentBriefing.has_mp3) {
-          state.player.mode = "full";
-          loadAudioSourceIfNeeded(state.currentBriefing);
-          renderSeekbarChapters();
-          syncPlayerUI();
-        } else {
-          showToast("Select a briefing with audio before casting.");
-          return;
-        }
-      }
+    body.innerHTML = "";
 
-      // 1. Standard Remote Playback API (Chrome, Edge, Android, HA Companion)
-      if (el.audio.remote && typeof el.audio.remote.prompt === "function") {
+    // Active casting banner
+    if (state.cast.activeEntityId) {
+      const activeBox = document.createElement("div");
+      activeBox.className = "cast-active-box";
+      activeBox.innerHTML = `
+        <div>
+          <strong>Casting to ${escapeHtml(state.cast.activeName)}</strong>
+        </div>
+        <div class="settings-actions">
+          <button id="castPlayPauseBtn" class="btn-tonal" type="button">Play / Pause</button>
+          <button id="castStopBtn" class="btn-outlined" type="button">Stop Casting</button>
+        </div>
+      `;
+      activeBox.querySelector("#castPlayPauseBtn").addEventListener("click", async () => {
         try {
-          await el.audio.remote.prompt();
-          return;
+          await apiFetch("/cast/control", {
+            method: "POST",
+            body: JSON.stringify({ entity_id: state.cast.activeEntityId, action: "play_pause" }),
+          });
         } catch (err) {
-          if (err && err.name === "NotFoundError") {
-            showToast("No castable devices found nearby.");
-            return;
-          }
-          if (err && err.name === "NotAllowedError") {
-            return; // User dismissed picker
-          }
-          if (err && err.name !== "NotSupportedError") {
-            showToast(`Cast error: ${err.message || err.name}`);
-            return;
-          }
+          showToast(err.message);
         }
-      }
+      });
+      activeBox.querySelector("#castStopBtn").addEventListener("click", async () => {
+        try {
+          await apiFetch("/cast/control", {
+            method: "POST",
+            body: JSON.stringify({ entity_id: state.cast.activeEntityId, action: "stop" }),
+          });
+          showToast(`Stopped casting to ${state.cast.activeName}.`);
+          state.cast.activeEntityId = null;
+          state.cast.activeName = "";
+          updateCastButtonState();
+          renderCastModalBody();
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+      body.appendChild(activeBox);
+    }
 
-      // 2. Apple AirPlay fallback (Safari / iOS / macOS)
-      if (typeof el.audio.webkitShowPlaybackTargetPicker === "function") {
-        el.audio.webkitShowPlaybackTargetPicker();
-        return;
-      }
+    const briefing = getBriefingForCasting();
+    if (!briefing) {
+      const warn = document.createElement("p");
+      warn.className = "page-subtitle";
+      warn.textContent = "Select a briefing with a downloaded MP3 to cast.";
+      body.appendChild(warn);
+    }
 
-      showToast("Casting is not supported in this browser. Try Chrome, Edge, or Safari.");
+    // Home Assistant media_player devices
+    if (state.cast.haAvailable) {
+      if (!state.cast.devices.length) {
+        const empty = document.createElement("p");
+        empty.className = "page-subtitle";
+        empty.textContent =
+          "No available media_player devices were found in Home Assistant. Make sure your Cast/speaker integration is online.";
+        body.appendChild(empty);
+      } else {
+        const list = document.createElement("div");
+        list.className = "cast-device-list";
+        for (const dev of state.cast.devices) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isCurrent = state.cast.activeEntityId === dev.entity_id;
+          btn.className = "cast-device-btn" + (isCurrent ? " active" : "");
+          btn.innerHTML = `
+            <div class="cast-device-info">
+              <span class="cast-device-name">${escapeHtml(dev.name)}</span>
+              <span class="cast-device-meta">${escapeHtml(dev.state)}${dev.media_title ? ` • ${escapeHtml(dev.media_title)}` : ""}</span>
+            </div>
+            <span aria-hidden="true">${isCurrent ? "●" : "▶\uFE0E"}</span>
+          `;
+          btn.addEventListener("click", async () => {
+            const targetBriefing = getBriefingForCasting();
+            if (!targetBriefing) {
+              showToast("Select a briefing with audio first.");
+              return;
+            }
+            btn.disabled = true;
+            try {
+              const posSec =
+                state.player.date === targetBriefing.date ? el.audio.currentTime || 0 : 0;
+              await apiFetch("/cast/play", {
+                method: "POST",
+                body: JSON.stringify({
+                  entity_id: dev.entity_id,
+                  date: targetBriefing.date,
+                  position_seconds: posSec,
+                  title: `Daily Brief - ${formatLongDate(targetBriefing.date)}`,
+                }),
+              });
+              // Pause local browser playback so audio doesn't double-play
+              if (!el.audio.paused) {
+                el.audio.pause();
+              }
+              state.cast.activeEntityId = dev.entity_id;
+              state.cast.activeName = dev.name;
+              updateCastButtonState();
+              showToast(`Casting to ${dev.name}`);
+              closeCastModal();
+            } catch (err) {
+              showToast(err.message);
+              btn.disabled = false;
+            }
+          });
+          list.appendChild(btn);
+        }
+        body.appendChild(list);
+      }
+    } else {
+      const note = document.createElement("p");
+      note.className = "page-subtitle";
+      note.textContent =
+        "Home Assistant media players appear here when running as a Home Assistant Add-on.";
+      body.appendChild(note);
+
+      // Optional browser Remote Playback / AirPlay fallback when running standalone
+      const hasBrowserCast =
+        (el.audio.remote && typeof el.audio.remote.prompt === "function") ||
+        typeof el.audio.webkitShowPlaybackTargetPicker === "function";
+      if (hasBrowserCast && briefing) {
+        const browserBtn = document.createElement("button");
+        browserBtn.type = "button";
+        browserBtn.className = "btn-tonal";
+        browserBtn.textContent = "Use Browser Cast / AirPlay";
+        browserBtn.addEventListener("click", async () => {
+          loadAudioSourceIfNeeded(briefing);
+          closeCastModal();
+          if (el.audio.remote && typeof el.audio.remote.prompt === "function") {
+            try {
+              await el.audio.remote.prompt();
+            } catch (err) {
+              if (err && err.name !== "NotAllowedError") {
+                showToast("No castable devices found via browser.");
+              }
+            }
+          } else if (typeof el.audio.webkitShowPlaybackTargetPicker === "function") {
+            el.audio.webkitShowPlaybackTargetPicker();
+          }
+        });
+        body.appendChild(browserBtn);
+      }
+    }
+  }
+
+  function initCastSupport() {
+    if (!el.castBtn || !el.castModal) return;
+
+    el.castBtn.addEventListener("click", () => {
+      el.castModal.hidden = false;
+      renderCastModalBody();
+    });
+
+    el.castModalCloseBtn?.addEventListener("click", closeCastModal);
+    el.castModal.addEventListener("click", (e) => {
+      if (e.target === el.castModal) closeCastModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !el.castModal.hidden) closeCastModal();
     });
   }
 

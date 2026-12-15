@@ -10,6 +10,7 @@ arch:
 startup: application
 boot: auto
 init: false
+homeassistant_api: true
 ingress: true
 ingress_port: 8099
 panel_icon: mdi:newspaper-variant-outline
@@ -22,6 +23,7 @@ ports_description:
 map:
   - share:rw
   - config:rw
+  - media:rw
 options:
   storage_path: /share/daily-brief
   drive_folder: /AI/Daily Brief
