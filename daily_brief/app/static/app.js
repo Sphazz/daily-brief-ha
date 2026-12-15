@@ -46,6 +46,7 @@
     detailContent: document.getElementById("detailContent"),
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeToggleIcon: document.getElementById("themeToggleIcon"),
+    castBtn: document.getElementById("castBtn"),
     toast: document.getElementById("toast"),
 
     audioPlayer: document.getElementById("audioPlayer"),
@@ -1494,11 +1495,79 @@
     });
   }
 
+  // ── Audio Casting (Remote Playback API / AirPlay) ────────────────────────
+
+  function initCastSupport() {
+    if (!el.castBtn) return;
+
+    if (el.audio.remote) {
+      el.audio.disableRemotePlayback = false;
+      el.audio.remote.addEventListener("connecting", () => {
+        el.castBtn.classList.add("casting");
+        showToast("Connecting to cast device...");
+      });
+      el.audio.remote.addEventListener("connect", () => {
+        el.castBtn.classList.add("casting");
+        el.castBtn.title = "Connected to cast device";
+        showToast("Casting audio to remote device.");
+      });
+      el.audio.remote.addEventListener("disconnect", () => {
+        el.castBtn.classList.remove("casting");
+        el.castBtn.title = "Cast audio to nearby device";
+        showToast("Disconnected from cast device.");
+      });
+    }
+
+    el.castBtn.addEventListener("click", async () => {
+      // If no audio is loaded yet, load the currently viewed briefing's MP3 if available
+      if (!state.player.briefing) {
+        if (state.currentBriefing && state.currentBriefing.has_mp3) {
+          state.player.mode = "full";
+          loadAudioSourceIfNeeded(state.currentBriefing);
+          renderSeekbarChapters();
+          syncPlayerUI();
+        } else {
+          showToast("Select a briefing with audio before casting.");
+          return;
+        }
+      }
+
+      // 1. Standard Remote Playback API (Chrome, Edge, Android, HA Companion)
+      if (el.audio.remote && typeof el.audio.remote.prompt === "function") {
+        try {
+          await el.audio.remote.prompt();
+          return;
+        } catch (err) {
+          if (err && err.name === "NotFoundError") {
+            showToast("No castable devices found nearby.");
+            return;
+          }
+          if (err && err.name === "NotAllowedError") {
+            return; // User dismissed picker
+          }
+          if (err && err.name !== "NotSupportedError") {
+            showToast(`Cast error: ${err.message || err.name}`);
+            return;
+          }
+        }
+      }
+
+      // 2. Apple AirPlay fallback (Safari / iOS / macOS)
+      if (typeof el.audio.webkitShowPlaybackTargetPicker === "function") {
+        el.audio.webkitShowPlaybackTargetPicker();
+        return;
+      }
+
+      showToast("Casting is not supported in this browser. Try Chrome, Edge, or Safari.");
+    });
+  }
+
   // ── Bootstrap ────────────────────────────────────────────────────────────
 
   async function init() {
     initTheme();
     initPlayerListeners();
+    initCastSupport();
 
     el.themeToggleBtn.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";

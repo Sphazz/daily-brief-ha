@@ -147,6 +147,24 @@ a {
   gap: 10px;
 }
 
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn.casting {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.icon-svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
 .app-logo {
   display: inline-flex;
   align-items: center;
