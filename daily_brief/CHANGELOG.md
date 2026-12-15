@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+- **[Added]** Private Podcast RSS 2.0 feed generator (with Podcasting 2.0 JSON chapters, ID3 chapters, and cover art) published to Home Assistant `/config/www/daily-brief-<secret>/` for Nabu Casa Cloud, Pocket Casts, AntennaPod, and Android Auto.
+- **[Added]** Web Media Session API integration for lock-screen, Bluetooth, and steering-wheel chapter skipping and metadata.
+
 ## 1.0.2
 - **[Fixed]** Casting on mobile (HA Companion App) and desktop Ingress by switching to Home Assistant's native `media_player` API (`homeassistant_api: true` + `/media` mount) with an in-app Material You Cast Device Picker modal (play/pause/stop & resume from current timestamp).
 
