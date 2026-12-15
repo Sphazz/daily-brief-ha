@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Daily Brief</title>
+  <link rel="stylesheet" href="./static/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <span class="app-logo" aria-hidden="true">☀</span>
+        <span class="app-title">Daily Brief</span>
+      </div>
+      <div class="top-bar-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+          <span id="themeToggleIcon">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 2-column (desktop) / 1-column (mobile) workspace -->
+    <div id="workspace" class="workspace">
+      <!-- Left Column: Dates List OR Selected Date's Items List -->
+      <aside id="sidebar" class="sidebar" aria-label="Briefings navigation">
+        <div id="sidebarContent" class="sidebar-list"></div>
+      </aside>
+
+      <!-- Right Column: Today Overview, Item Detail, Category/Tag Filter, or Settings -->
+      <main id="detailPane" class="detail-pane" aria-live="polite">
+        <div id="detailContent" class="detail-content"></div>
+      </main>
+    </div>
+
+    <!-- Bottom Embedded Audio Player -->
+    <section id="audioPlayer" class="audio-player" aria-label="Audio Player">
+      <audio id="audioEl" preload="metadata"></audio>
+
+      <!-- Scrolling Item / Chapter Name -->
+      <div class="player-marquee-row">
+        <div id="playerMarqueeViewport" class="marquee-viewport">
+          <div id="playerMarqueeTrack" class="marquee-track">
+            <span id="playerTitleText">Select a briefing to play</span>
+          </div>
+        </div>
+        <span id="playerModeBadge" class="player-mode-badge" hidden></span>
+      </div>
+
+      <!-- Primary Compact Row: Play Left, Seekbar Center/Right, Up Arrow Right -->
+      <div class="player-main-row">
+        <button id="playerPlayBtn" class="player-play-btn" type="button" aria-label="Play or Pause" disabled>
+          <span id="playerPlayIcon">►</span>
+        </button>
+
+        <div class="seekbar-wrap">
+          <div id="seekbarTrack" class="seekbar-track" role="slider" tabindex="0"
+               aria-label="Audio seekbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="seekbarBuffer" class="seekbar-buffer"></div>
+            <div id="seekbarProgress" class="seekbar-progress"></div>
+            <div id="seekbarChapters" class="seekbar-chapters"></div>
+            <div id="seekbarThumb" class="seekbar-thumb"></div>
+          </div>
+          <div class="seekbar-times">
+            <span id="playerCurrentTime">00:00</span>
+            <span id="playerChapterLabel" class="player-chapter-label"></span>
+            <span id="playerDurationTime">00:00</span>
+          </div>
+        </div>
+
+        <button id="playerExpandBtn" class="player-expand-btn" type="button" aria-expanded="false" aria-label="Expand player controls" title="More controls">
+          <span class="expand-chevron">▲</span>
+        </button>
+      </div>
+
+      <!-- Expanded Controls Row -->
+      <div id="playerExpandedRow" class="player-expanded-row" hidden>
+        <div class="transport-controls">
+          <button id="prevChapterBtn" class="transport-btn" type="button" title="Previous chapter" aria-label="Go back a chapter">
+            <span class="transport-symbol">⏮</span>
+            <span class="transport-label">Prev</span>
+          </button>
+          <button id="skipBackBtn" class="transport-btn" type="button" title="Skip 10 seconds back" aria-label="Skip 10 seconds backwards">
+            <span class="transport-symbol">«</span>
+            <span class="transport-label">-10s</span>
+          </button>
+          <button id="skipFwdBtn" class="transport-btn" type="button" title="Skip 10 seconds forward" aria-label="Skip 10 seconds forward">
+            <span class="transport-symbol">»</span>
+            <span class="transport-label">+10s</span>
+          </button>
+          <button id="nextChapterBtn" class="transport-btn" type="button" title="Next chapter" aria-label="Skip to next chapter">
+            <span class="transport-symbol">⏭</span>
+            <span class="transport-label">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./static/app.js" defer></script>
+</body>
+</html>

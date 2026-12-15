@@ -1,0 +1,997 @@
+{
+  "date": "2026-12-14",
+  "day_of_week": "Monday",
+  "location": "Henderson, NV",
+  "weather": {
+    "current": "46°F, clear skies, west wind 4 mph",
+    "today_forecast": "Clear skies with a high of 59°F and a low of 35°F, 0% chance of rain",
+    "week_outlook": "Calm, pleasant week with sunny skies and highs in the low 60s before a cooler, breezier pattern shift next week around Christmas"
+  },
+  "calendar_events": [
+    {
+      "title": "Reschedule Dentist?",
+      "start_time": "08:30 AM",
+      "end_time": "09:30 AM"
+    },
+    {
+      "title": "Update password for scripts",
+      "start_time": "09:30 AM",
+      "end_time": "10:30 AM"
+    },
+    {
+      "title": "Remy case?",
+      "start_time": "06:30 PM",
+      "end_time": "07:30 PM"
+    },
+    {
+      "title": "F data brokers",
+      "start_time": "08:30 PM",
+      "end_time": "09:30 PM"
+    }
+  ],
+  "items": [
+    {
+      "name": "NV Energy Delays Controversial Daily Demand Charge Until July 2027",
+      "category": "Local / Nevada",
+      "tags": [
+        "NV Energy",
+        "Henderson",
+        "Las Vegas",
+        "Utilities",
+        "Aaron Ford"
+      ],
+      "summary": "At Gov.-elect Aaron Ford's request, NV Energy agreed to postpone its Southern Nevada daily demand charge from Jan. 1 to July 1, 2027, giving the Legislature a chance to ban it permanently.",
+      "transcript": "Big news for Southern Nevada homeowners and anyone keeping a close eye on household power usage: NV Energy has agreed to postpone its controversial daily demand charge for six months, pushing the start date from January first to July first, twenty twenty-seven. The delay comes at the direct request of Nevada Attorney General and Governor-elect Aaron Ford, who takes office on January fourth. By pushing implementation past the end of the twenty twenty-seven Nevada legislative session, the pause gives state lawmakers a window to permanently block the rate structure altogether. Ford framed the delay as a major step toward keeping utility costs in check, noting that any final changes still require sign-off from the Public Utilities Commission of Nevada.",
+      "sources": [
+        "https://thenevadaindependent.com/article/nv-energy-delays-demand-charge-amid-flurry-of-opposition-including-from-gov-elect-ford",
+        "https://lasvegassun.com/news/2026/dec/14/nv-energy-puts-demand-charge-on-hold-until-july/",
+        "https://californiaglobe.com/fr/ford-secures-delay-of-nv-energy-demand-charge-until-july-2027/"
+      ],
+      "start_ms": 88950,
+      "end_ms": 139146,
+      "start_timestamp": "01:29",
+      "end_timestamp": "02:19"
+    },
+    {
+      "name": "Nevada Regulators Clear $275 Million Captive Wildfire Insurance Plan for NV Energy",
+      "category": "Local / Nevada",
+      "tags": [
+        "NV Energy",
+        "Wildfire",
+        "PUCN",
+        "Utilities",
+        "Nevada"
+      ],
+      "summary": "The Public Utilities Commission of Nevada approved NV Energy's $275M in-house wildfire insurance fund, adding roughly 10 cents/month to typical Southern Nevada bills starting Jan. 1, 2027.",
+      "transcript": "In a second major utility headline out of Carson City, the Public Utilities Commission of Nevada approved NV Energy's plan to create a two hundred seventy-five million dollar in-house captive insurance fund to cover eligible wildfire claims. Regulators say the fund is designed to limit financial fallout for both the utility and ratepayers in the event of a catastrophic wildfire. The new surcharge begins showing up on electric bills on January first, twenty twenty-seven, though Southern Nevada customers will barely feel it: for a typical Nevada Power household using around eleven hundred kilowatt-hours a month, it adds roughly ten cents a month, compared to about a dollar fifteen a month for Northern Nevada customers.",
+      "sources": [
+        "https://coyotecountrylv.com/2026/12/14/nevada-regulators-clear-275-million-captive-wildfire-insurance-plan-for-nv-energy/"
+      ],
+      "start_ms": 139146,
+      "end_ms": 188175,
+      "start_timestamp": "02:19",
+      "end_timestamp": "03:08"
+    },
+    {
+      "name": "Pedestrian Killed in Henderson Semi-Truck Crash",
+      "category": "Local / Nevada",
+      "tags": [
+        "Henderson",
+        "Traffic",
+        "Local News",
+        "Nevada"
+      ],
+      "summary": "A pedestrian died Monday after being struck by a semi-truck near Marks Street and Warm Springs Road in Henderson, closing westbound Warm Springs during the investigation.",
+      "transcript": "Turning to local safety news in Henderson, police report that a pedestrian died Monday after being struck by a semi-truck near the intersection of Marks Street and Warm Springs Road. Henderson Police closed westbound Warm Springs at the intersection while investigators processed the scene, and urged drivers to avoid the area and expect delays. The pedestrian was transported to a local hospital where they were pronounced dead, and the investigation remains ongoing.",
+      "sources": [
+        "https://lasvegassun.com/news/2026/dec/14/pedestrian-dead-after-being-hit-by-semitruck-in-he/",
+        "https://www.reviewjournal.com/local/henderson/pedestrian-killed-in-henderson-crash-involving-semi-truck-police-say-3926947/"
+      ],
+      "start_ms": 188175,
+      "end_ms": 218526,
+      "start_timestamp": "03:08",
+      "end_timestamp": "03:39"
+    },
+    {
+      "name": "One Injured in North Las Vegas Police Shooting; Metro Identifies Officer in Weekend Incident",
+      "category": "Local / Nevada",
+      "tags": [
+        "North Las Vegas",
+        "Las Vegas",
+        "LVMPD",
+        "Local News"
+      ],
+      "summary": "North Las Vegas Police shot and injured one person Monday near Bruce Street and Gilmore Avenue, while LVMPD identified Officer Gabriel Chavez in a Saturday fatal domestic-violence response.",
+      "transcript": "Across the valley in law enforcement news, North Las Vegas Police were involved in a shooting Monday near North Bruce Street and Gilmore Avenue after responding to a report of a man with a gun. One person was injured, and police confirmed no officers were hurt. Separately, Las Vegas Metro Police identified thirty-two-year-old officer Gabriel Chavez as the officer who fired his weapon during a fatal Saturday night domestic violence response, marking Metro's twelfth reported officer-involved shooting of twenty twenty-six.",
+      "sources": [
+        "https://www.reviewjournal.com/crime/shootings/1-hurt-in-north-las-vegas-police-shooting-3926997/",
+        "https://lasvegassun.com/news/2026/dec/14/las-vegas-officer-identified-in-shooting-during-do/"
+      ],
+      "start_ms": 218526,
+      "end_ms": 255103,
+      "start_timestamp": "03:39",
+      "end_timestamp": "04:15"
+    },
+    {
+      "name": "Calm, Mild Weather Week Ahead Before a Christmas Pattern Shift",
+      "category": "Local / Nevada",
+      "tags": [
+        "Las Vegas",
+        "Henderson",
+        "Weather",
+        "NWS"
+      ],
+      "summary": "NWS meteorologists expect sunny skies and highs in the low 60s across Southern Nevada this week before a cooler, breezier pattern shift arrives next week for Christmas.",
+      "transcript": "Wrapping up local news with a look ahead at the forecast, National Weather Service meteorologists in Las Vegas say Southern Nevada is in for a genuinely pleasant week after a chilly start to December. Daytime temperatures will run about five degrees above the seasonal average of fifty-six, climbing into the low sixties with plenty of sunshine through the weekend. Enjoy the mild stretch, though—forecasters warn a noticeable pattern shift is headed for the valley next week right around Christmas, bringing cooler temperatures and gustier breezes.",
+      "sources": [
+        "https://www.reviewjournal.com/local/weather/expect-a-pleasant-weather-week-in-las-vegas-but-changes-are-coming-for-christmas-3927140/"
+      ],
+      "start_ms": 255103,
+      "end_ms": 292070,
+      "start_timestamp": "04:15",
+      "end_timestamp": "04:52"
+    },
+    {
+      "name": "World Leaders Clash Over Ukraine War at G20 Summit in Doral, Florida",
+      "category": "US & World News",
+      "tags": [
+        "G20",
+        "Ukraine",
+        "Russia",
+        "Miami",
+        "Diplomacy"
+      ],
+      "summary": "G20 leaders opened plenary sessions in Doral, Florida on Monday, clashing over the Russia-Ukraine war while discussing global trade, AI, and security.",
+      "transcript": "Leaders from the world's twenty largest economies gathered Monday at Trump National Doral near Miami for the opening plenary sessions of the twenty twenty-six G twenty summit. The agenda covered economic prosperity, global trade, artificial intelligence, and global security, with sharp debate emerging over the Russia-Ukraine war. Several European leaders delivered fiery criticism of Russian President Vladimir Putin during the morning session, while President Donald Trump maintained that both Ukraine and Russia must come to the table to end the fighting, saying he continues working toward holiday ceasefires. Meanwhile, peaceful protesters rallied outside the summit perimeter as South Florida dealt with major road closures and security disruptions.",
+      "sources": [
+        "https://www.cbsnews.com/miami/live-updates/g20-summit-miami-doral-2026-live-updates-road-closures/",
+        "https://www.2news.com/news/national/the-latest-leaders-begin-first-session-of-g20-summit/article_7c35bba0-a8b9-5e63-bb69-4b0b85816103.html"
+      ],
+      "start_ms": 296820,
+      "end_ms": 343533,
+      "start_timestamp": "04:57",
+      "end_timestamp": "05:44"
+    },
+    {
+      "name": "U.S. Signs Reciprocal Trade Deals with Vietnam and India on G20 Sidelines",
+      "category": "US & World News",
+      "tags": [
+        "Trade",
+        "Vietnam",
+        "India",
+        "G20",
+        "Boeing"
+      ],
+      "summary": "President Trump confirmed reciprocal trade agreements with Vietnam—removing nearly all tariffs on U.S. goods and adding Boeing orders—and India during the G20 summit.",
+      "transcript": "Delivering two concrete announcements on the opening day of the summit, President Trump confirmed reciprocal trade agreements with both Vietnam and India. The agreement with Vietnam—signed alongside Vietnamese President To Lam—removes nearly all tariffs on American goods and includes commitments to purchase Boeing aircraft. Just days earlier, Vietnamese authorities also approved plans for a nine hundred twenty million dollar Trump Tower in Hanoi. Trump also confirmed a separate bilateral trade deal with Indian Prime Minister Narendra Modi following their scheduled afternoon meeting.",
+      "sources": [
+        "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/",
+        "https://www.2news.com/news/national/the-latest-leaders-begin-first-session-of-g20-summit/article_7c35bba0-a8b9-5e63-bb69-4b0b85816103.html"
+      ],
+      "start_ms": 343533,
+      "end_ms": 380433,
+      "start_timestamp": "05:44",
+      "end_timestamp": "06:20"
+    },
+    {
+      "name": "Turkish President Erdogan Warns Against Trade Protectionism Amid F-35 Talks",
+      "category": "US & World News",
+      "tags": [
+        "Turkey",
+        "Erdogan",
+        "Trade",
+        "F-35",
+        "G20"
+      ],
+      "summary": "Turkey's President Erdogan warned at the G20 against protectionist tariffs while meeting with President Trump as Washington and Ankara negotiate a potential F-35 jet deal.",
+      "transcript": "Closing out the G twenty's opening plenary, Turkish President Recep Tayyip Erdogan offered a pointed warning against protectionist trade policies, arguing that sustainable global growth depends on a predictable, rules-based trading order and that tariffs risk long-term global imbalances. On the defense front, however, bilateral ties between Washington and Ankara remain active: Trump and Erdogan met on the sidelines as the two countries continue negotiating a deal to sell American-made F-thirty-five fighter jets to Turkey, which would require Ankara to part with its Russian-made missile defense systems.",
+      "sources": [
+        "https://www.2news.com/news/national/the-latest-leaders-begin-first-session-of-g20-summit/article_7c35bba0-a8b9-5e63-bb69-4b0b85816103.html",
+        "https://www.timesofisrael.com/liveblog-december-14-2026/"
+      ],
+      "start_ms": 380433,
+      "end_ms": 418510,
+      "start_timestamp": "06:20",
+      "end_timestamp": "06:59"
+    },
+    {
+      "name": "Middle East Diplomacy Continues as G20 Leaders Largely Sidestep Iran and Gaza",
+      "category": "US & World News",
+      "tags": [
+        "Middle East",
+        "Israel",
+        "Gaza",
+        "Iran",
+        "Diplomacy"
+      ],
+      "summary": "G20 leaders largely avoided raising Iran or Gaza during opening sessions except Ireland's PM, while Israeli officials prepare for Abu Dhabi Board of Peace talks and approve an Oct. 7 inquiry.",
+      "transcript": "Despite ongoing regional tensions, G twenty leaders made surprisingly little mention of the U.S. conflict with Iran or the humanitarian crisis in Gaza during Monday's opening session. Ireland's Prime Minister Micheál Martin was the sole leader to directly raise Gaza and Sudan, calling for stronger collective humanitarian relief. Elsewhere in the region, Israeli security officials are preparing to participate in Board of Peace talks on Gaza in Abu Dhabi this week, while Israeli Prime Minister Gadi Eisenkot approved a state commission of inquiry into the October seventh attacks.",
+      "sources": [
+        "https://www.2news.com/news/national/the-latest-leaders-begin-first-session-of-g20-summit/article_7c35bba0-a8b9-5e63-bb69-4b0b85816103.html",
+        "https://www.timesofisrael.com/liveblog-december-14-2026/"
+      ],
+      "start_ms": 418510,
+      "end_ms": 457765,
+      "start_timestamp": "06:59",
+      "end_timestamp": "07:38"
+    },
+    {
+      "name": "Strong Earthquake in Northwest China Kills at Least 61",
+      "category": "US & World News",
+      "tags": [
+        "China",
+        "Earthquake",
+        "Disaster",
+        "International"
+      ],
+      "summary": "Rescuers in northwest China are searching for survivors in freezing winter temperatures after a strong earthquake killed at least 61 people.",
+      "transcript": "Finally in breaking international news, rescue crews in northwest China are searching through rubble in freezing temperatures after a powerful earthquake killed at least sixty-one people. Emergency teams are racing against harsh winter weather to reach trapped survivors and deliver heating and medical supplies to damaged rural communities.",
+      "sources": [
+        "https://lasvegassun.com/news/2026/dec/14/las-vegas-officer-identified-in-shooting-during-do/"
+      ],
+      "start_ms": 457765,
+      "end_ms": 480140,
+      "start_timestamp": "07:38",
+      "end_timestamp": "08:00"
+    },
+    {
+      "name": "Around the World Fun Roundup: Japan Cosplay Skiing, South Korea's 'Text Hip' Boom, Portugal's Oldest Bookstore, and Word of the Year",
+      "category": "Around the World (Fun Roundup)",
+      "tags": [
+        "Japan",
+        "South Korea",
+        "Portugal",
+        "Culture",
+        "Quirky News"
+      ],
+      "summary": "A brief lighthearted global tour covering cosplay skiing and fried-tofu-broth ice cream in Japan, South Korea's 'text hip' bookstore surge, Portugal's Bertrand Livreiros Christmas film and Amazon launch, and Merriam-Webster naming 'agency' Word of the Year.",
+      "transcript": "First stop, Japan, where winter sports just got a whole lot more theatrical. Skiers hitting the slopes in Japan were recently treated to an annual cosplay skiing event where participants carved down the mountain dressed as Studio Ghibli's No Face, giant Gundam mobile suits, and other anime icons. And if you're looking for an unusual snack after hitting the slopes, foodies in Japan have also been taste-testing a brand-new fried tofu and noodle broth flavored ice cream—yes, savory udon broth in a frozen scoop—while a Tokyo bookstore chain, Maruzen Junkudo, made headlines by letting lucky bookworms camp overnight right in the aisles. Over in South Korea, physical reading is having a surprise cultural boom thanks to a viral trend dubbed text hip. Young readers across the country are treating printed books and independent bookshops as the ultimate lifestyle accessory, driving a major surge in brick-and-mortar bookstore visits and sales across Seoul and beyond. Next, a quick hop to Portugal, where book lovers and online shoppers are seeing big changes this week: Amazon has officially launched its dedicated online store in Portugal, while Lisbon's historic bookstore chain Bertrand Livreiros—recognized as the oldest operating bookstore in the world—charmed the internet with a heartwarming Christmas short film celebrating the joy of giving books. And finally, a quick global culture note: Merriam-Webster has officially declared agency its Word of the Year for twenty twenty-six. Whether people are talking about personal autonomy or autonomous AI agents running around the internet, it's safe to say the word has been everywhere this year.",
+      "sources": [
+        "https://soranews24.com/tag/weird/",
+        "https://publishingperspectives.com/2026/12/around-the-book-world-monday-december-14-2026/",
+        "https://lasvegassun.com/news/2026/dec/14/las-vegas-officer-identified-in-shooting-during-do/"
+      ],
+      "start_ms": 484890,
+      "end_ms": 592610,
+      "start_timestamp": "08:05",
+      "end_timestamp": "09:53"
+    },
+    {
+      "name": "Senate Set to Abandon Nomination of Gen. Christopher LaNeve for Army Chief of Staff",
+      "category": "Politics",
+      "tags": [
+        "US Senate",
+        "Pentagon",
+        "Defense",
+        "Politics"
+      ],
+      "summary": "Republican opposition has stalled the nomination of Gen. Christopher LaNeve to lead the U.S. Army, leaving it set to fail before the year-end recess.",
+      "transcript": "Dealing the Trump administration a notable setback on Capitol Hill, the Senate is set to let the nomination of four-star General Christopher LaNeve to lead the United States Army quietly expire without a confirmation hearing. According to officials familiar with the matter, Republican lawmakers played a decisive role in halting the promotion ahead of Congress's year-end recess. LaNeve, a former aide to Defense Secretary Pete Hegseth, had been tapped for the Army's top uniform post after Hegseth abruptly fired General Randy George in April without a public explanation—a move that drew quiet frustration from key Senate Republicans on the Armed Services Committee.",
+      "sources": [
+        "https://www.washingtonpost.com/national-security/2026/12/14/senate-set-abandon-nomination-ex-hegseth-aide-top-army-post/"
+      ],
+      "start_ms": 597360,
+      "end_ms": 642395,
+      "start_timestamp": "09:57",
+      "end_timestamp": "10:42"
+    },
+    {
+      "name": "White House Holds Closed-Door Hearing in Renewed Push to Oust Fed Governor Lisa Cook",
+      "category": "Politics",
+      "tags": [
+        "White House",
+        "Federal Reserve",
+        "Lisa Cook",
+        "Politics"
+      ],
+      "summary": "White House officials held a closed-door hearing Monday as President Trump renews efforts to remove Fed Governor Lisa Cook despite a June Supreme Court ruling overturning her 2025 firing.",
+      "transcript": "Over at the White House, administration officials held a closed-door hearing Monday as part of President Trump's ongoing effort to remove Federal Reserve Governor Lisa Cook from the central bank's rate-setting board. Trump originally attempted to fire Cook in twenty twenty-five over mortgage fraud allegations, but the United States Supreme Court ruled in June that the firing was illegal because she was denied required procedural protections. The White House renewed its removal effort in August alongside a criminal referral to the Justice Department, and Monday's hearing marks the latest test of presidential authority over Federal Reserve independence.",
+      "sources": [
+        "https://www.theguardian.com/business/2026/dec/14/white-house-hearing-lisa-cook-firing"
+      ],
+      "start_ms": 642395,
+      "end_ms": 685489,
+      "start_timestamp": "10:42",
+      "end_timestamp": "11:25"
+    },
+    {
+      "name": "Congress Temporarily Blocks Controversial OMB Research Grant Rule Again",
+      "category": "Politics",
+      "tags": [
+        "Congress",
+        "OMB",
+        "Research Grants",
+        "Higher Education",
+        "Pell Grant"
+      ],
+      "summary": "Congress temporarily blocked an OMB grantmaking rule opposed by scientists and universities, while facing a projected $17B Pell Grant shortfall and FY2027 funding deadlines.",
+      "transcript": "On Capitol Hill, lawmakers moved once again to temporarily block a proposed Office of Management and Budget rule that scientists and university leaders warned could upend the federal peer-review system for research grants. The proposal drew nearly half a million overwhelmingly critical public comments earlier this year, with critics arguing it would let administrations cancel existing scientific grants based on shifting political priorities. While Congress avoided a government shutdown and paused the OMB rule, higher education groups point out that lawmakers still have major fiscal work ahead—including funding the government for the remainder of fiscal twenty twenty-seven and addressing a projected seventeen billion dollar shortfall in the Pell Grant program.",
+      "sources": [
+        "https://www.highereddive.com/news/congress-temporarily-blocks-omb-grant-rule-again/877294/"
+      ],
+      "start_ms": 685489,
+      "end_ms": 731689,
+      "start_timestamp": "11:25",
+      "end_timestamp": "12:12"
+    },
+    {
+      "name": "Kansas Unemployment Portal Offline for Sixth Day After Suspicious Activity",
+      "category": "Politics",
+      "tags": [
+        "Kansas",
+        "State Government",
+        "Unemployment",
+        "Cybersecurity"
+      ],
+      "summary": "Kansas's unemployment portal remains shut down for a sixth day affecting over 7,000 claimants after suspicious system activity; Gov. Laura Kelly also announced plans to move to Brooklyn after leaving office.",
+      "transcript": "And in state government news, more than seven thousand Kansans who rely on unemployment benefits are entering a sixth day without online access after the Kansas Department of Labor shut down its public portal following suspicious system activity. State officials say claimants will be allowed to file and certify retroactively once systems are safely restored. Meanwhile, outgoing Kansas Governor Laura Kelly announced she plans to move to Brooklyn, New York after leaving office next month.",
+      "sources": [
+        "https://kansaspublicradio.org/daily-headlines/2026-12-14/headlines-for-monday-december-14-2026"
+      ],
+      "start_ms": 731689,
+      "end_ms": 764690,
+      "start_timestamp": "12:12",
+      "end_timestamp": "12:45"
+    },
+    {
+      "name": "S&P 500 Sinks 1.1% as Oracle Earnings Put AI Trade Under Scrutiny",
+      "category": "Finance",
+      "tags": [
+        "Stock Market",
+        "S&P 500",
+        "Oracle",
+        "AI Trade",
+        "Treasuries"
+      ],
+      "summary": "The S&P 500 dropped 1.10% to 6,988 on Monday as Oracle earnings and elevated 4.88% 10-year Treasury yields sharpened investor scrutiny on AI spending and cash flow.",
+      "transcript": "United States equities stumbled on Monday, with the S and P five hundred falling one point one zero percent to close at six thousand nine hundred eighty-eight as early session gains evaporated. Market watchers say Oracle's latest earnings report and fresh equity financing news raised the stakes for upcoming results from Micron and the broader AI trade. With borrowing costs still elevated—the ten-year Treasury yield sits at four point eight eight percent after dipping five basis points—investors are asking tougher questions about whether massive AI infrastructure spending is translating into sustainable cash flow. Utilities led the day's gainers, while consumer defensive stocks lagged and gold slipped one point six percent to three thousand six hundred eighty-three dollars and seventy cents.",
+      "sources": [
+        "https://www.nasdaq.com/articles/stock-market-today-dec-14-sp-500-sinks-1-oracle-earnings-raise-stakes-micron-and-ai-trade"
+      ],
+      "start_ms": 769440,
+      "end_ms": 822506,
+      "start_timestamp": "12:49",
+      "end_timestamp": "13:43"
+    },
+    {
+      "name": "Asian Markets Extend Wall Street Slide as South Korea Drops Over 3%",
+      "category": "Finance",
+      "tags": [
+        "Global Markets",
+        "Asia",
+        "South Korea",
+        "Europe",
+        "ECB"
+      ],
+      "summary": "South Korea's benchmark index fell more than 3% in early Tuesday trading following Monday's Wall Street and European market weakness ahead of ECB policy news.",
+      "transcript": "That Monday weakness on Wall Street quickly spilled overseas into Tuesday morning trading in Asia. South Korea's benchmark index tumbled more than three percent in early trading, pulling broader Asian equities lower as investors digested tech valuation jitters and braced for a packed week of European central bank decisions and fresh inflation readings. European markets also closed Monday on a cautious, weaker note ahead of the European Central Bank's upcoming policy announcement.",
+      "sources": [
+        "https://www.stl.news/stock-market-today-update-december-14-2026-1030-pm-et/",
+        "https://www.nasdaq.com/articles/stock-market-today-dec-14-sp-500-sinks-1-oracle-earnings-raise-stakes-micron-and-ai-trade"
+      ],
+      "start_ms": 822506,
+      "end_ms": 856275,
+      "start_timestamp": "13:43",
+      "end_timestamp": "14:16"
+    },
+    {
+      "name": "Boeing and Lucid Tumble on 777X Testing Setback and Airbag Recall",
+      "category": "Finance",
+      "tags": [
+        "Boeing",
+        "Lucid",
+        "Marvell",
+        "Stocks",
+        "Earnings"
+      ],
+      "summary": "Lucid fell 7.38% after recalling nearly 28,000 vehicles over airbag defects and Boeing dropped 5.44% after a failed 777X engine-fix validation test, while Marvell rose on a BofA upgrade.",
+      "transcript": "In individual corporate movers, two major industrial names took heavy hits on Monday. Electric vehicle maker Lucid Group slid seven point three eight percent after announcing a recall of nearly twenty-eight thousand vehicles over airbag defects. Meanwhile, Boeing shares fell five point four four percent after a proposed engine fix failed validation testing, sparking fresh investor worry over further delays to its long-awaited seven seventy-seven X widebody jet program. On the brighter side, chipmaker Marvell climbed after Bank of America upgraded the stock to a buy with a two hundred dollar price target.",
+      "sources": [
+        "https://www.nasdaq.com/articles/stock-market-today-dec-14-sp-500-sinks-1-oracle-earnings-raise-stakes-micron-and-ai-trade"
+      ],
+      "start_ms": 856275,
+      "end_ms": 898085,
+      "start_timestamp": "14:16",
+      "end_timestamp": "14:58"
+    },
+    {
+      "name": "Serica Energy Buys BP's UK North Sea Business for Up to $3.6B as CAPE Ratio Nears 40",
+      "category": "Finance",
+      "tags": [
+        "BP",
+        "Serica Energy",
+        "M&A",
+        "CAPE Ratio",
+        "Valuations"
+      ],
+      "summary": "Serica Energy agreed to acquire BP's UK North Sea oil and gas operations for up to $3.6B, while market analysts flag the S&P 500 Shiller CAPE ratio hovering near 38.3.",
+      "transcript": "In major energy M and A, Serica Energy agreed to acquire BP's United Kingdom North Sea oil and gas operations in a deal valued at up to three point six billion dollars—bringing an end to more than six decades of BP operations in the region. And stepping back for long-term investors, analysts are flagging a notable valuation milestone: the Shiller CAPE ratio for the S and P five hundred is hovering around thirty-eight point three, approaching forty for only the third time in nearly thirty years, more than double its historical average of seventeen point eight. While elevated valuations don't predict exact market timing, strategists emphasize staying diversified and disciplined heading into twenty twenty-seven.",
+      "sources": [
+        "https://www.nasdaq.com/articles/stock-market-today-dec-14-sp-500-sinks-1-oracle-earnings-raise-stakes-micron-and-ai-trade",
+        "https://www.fool.com/investing/2026/12/14/the-stock-market-is-sending-a-warning-sign-for-just-the-3rd-time-in-nearly-30-years-here-is-where-history-says-the-s-and-p-500-is-headed-next/"
+      ],
+      "start_ms": 898085,
+      "end_ms": 950750,
+      "start_timestamp": "14:58",
+      "end_timestamp": "15:51"
+    },
+    {
+      "name": "Stanford Discovers Niobium Phosphide Nanoribbons That Outperform Copper as They Shrink",
+      "category": "Science",
+      "tags": [
+        "Stanford",
+        "Semiconductors",
+        "Materials Science",
+        "Chips"
+      ],
+      "summary": "Stanford researchers showed that ultrathin 5–6 nm niobium phosphide nanoribbons conduct electricity more efficiently than copper as dimensions shrink, offering a path to more efficient chips.",
+      "transcript": "First up, a breakthrough in materials science that could reshape how future computer chips are built. Researchers at Stanford University announced Monday that a material called niobium phosphide actually becomes a better electrical conductor as it gets thinner—flipping a fundamental limitation of traditional copper wiring on its head. In modern microprocessors, conventional copper interconnects lose efficiency and build up resistance as engineers shrink transistors down to the nanometer scale. When the Stanford team fabricated ultrathin strips—or nanoribbons—of niobium phosphide measuring just five to six nanometers wide and roughly one point five nanometers thick, the material carried electricity more efficiently than copper, even with real-world fabrication imperfections. Scientists say the finding opens the door to smaller, faster, and far more energy-efficient chips down the road.",
+      "sources": [
+        "https://www.sciencedaily.com/releases/2026/12/261213004654.htm"
+      ],
+      "start_ms": 955500,
+      "end_ms": 1016374,
+      "start_timestamp": "15:56",
+      "end_timestamp": "16:56"
+    },
+    {
+      "name": "NASA's IMAP Probe Detects Giant Wispy Structures at the Edge of the Solar System",
+      "category": "Science",
+      "tags": [
+        "NASA",
+        "IMAP",
+        "Space",
+        "Heliosphere",
+        "Astronomy"
+      ],
+      "summary": "NASA's Interstellar Mapping and Acceleration Probe (IMAP) has revealed previously unknown giant wispy structures along the heliosphere boundary where solar wind meets interstellar space.",
+      "transcript": "Moving from the nanoscale out to interstellar space, NASA's Interstellar Mapping and Acceleration Probe—known as IMAP—is sending back striking new data from the far boundary of our solar system. Operating from its vantage point near Earth, IMAP tracks energetic neutral particles streaming in from billions of miles away, where our sun's solar wind collides with interstellar magnetic fields to form the protective bubble called the heliosphere. Its latest observations have revealed previously unknown giant wispy structures along that distant frontier, giving astronomers their sharpest look yet at what the outer edge of our cosmic neighborhood actually looks like.",
+      "sources": [
+        "https://gizmodo.com/nasa-probe-detects-giant-wispy-structure-at-the-edge-of-the-solar-system-2000852292"
+      ],
+      "start_ms": 1016374,
+      "end_ms": 1066877,
+      "start_timestamp": "16:56",
+      "end_timestamp": "17:47"
+    },
+    {
+      "name": "Mars Rover Perseverance Sets 28.1-Mile Off-Earth Driving Record",
+      "category": "Science",
+      "tags": [
+        "NASA",
+        "Mars",
+        "Perseverance",
+        "Curiosity",
+        "Space"
+      ],
+      "summary": "Perseverance set a new off-Earth driving record of 28.10 miles (45.22 km) on Mars as NASA released a sprawling new panorama celebrating Curiosity's climb up Mount Sharp.",
+      "transcript": "Closer to home in our solar system, NASA is celebrating a milestone year for its Mars rover fleet. Perseverance has officially set a new off-Earth driving record, logging twenty-eight point one zero miles—over forty-five kilometers—across the Red Planet. Meanwhile, a new sprawling panorama released Monday showcases Curiosity's steady climb up Mount Sharp. NASA's Mars Exploration Program director noted that even though the two rovers were built years apart with very different instruments, every mile puts fresh rock in front of their sensors, sharpening our picture of whether ancient Mars ever hosted life.",
+      "sources": [
+        "https://www.space.com/space-exploration/mars-rovers/sprawling-panorama-reveals-curiositys-big-year-on-mars-space-photo-of-the-day-for-dec-14-2026"
+      ],
+      "start_ms": 1066877,
+      "end_ms": 1111969,
+      "start_timestamp": "17:47",
+      "end_timestamp": "18:32"
+    },
+    {
+      "name": "Fermilab Hits 2026 Neutrino & Quantum Milestones; NASA Spotlights Open Science Data Challenge",
+      "category": "Science",
+      "tags": [
+        "Fermilab",
+        "Quantum Computing",
+        "Physics",
+        "NASA",
+        "Open Science"
+      ],
+      "summary": "Fermilab hit construction milestones on DUNE and PIP-II alongside a major superconducting quantum materials study, while NASA promoted its Open Science Data Repository challenge.",
+      "transcript": "Rounding out science news, the Department of Energy's Fermi National Accelerator Laboratory wrapped up twenty twenty-six with major construction milestones on its flagship Deep Underground Neutrino Experiment and the Proton Improvement Plan Two particle accelerator, alongside one of the most comprehensive studies ever completed on how materials impact superconducting quantum computers. And if you like digging into real scientific datasets yourself, NASA also spotlighted its Data to Discovery Challenge on Monday, inviting researchers and citizen scientists to mine its Open Science Data Repository—covering spaceflight experiments on plants, microbes, and human biology—for fresh insights ahead of long-duration space missions.",
+      "sources": [
+        "https://www.taiwannews.com.tw/en/news/6488679",
+        "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/"
+      ],
+      "start_ms": 1111969,
+      "end_ms": 1162020,
+      "start_timestamp": "18:32",
+      "end_timestamp": "19:22"
+    },
+    {
+      "name": "Widespread Outages Disrupt Microsoft Azure, Instagram, and WhatsApp",
+      "category": "Technology & Gadgets",
+      "tags": [
+        "Microsoft",
+        "Azure",
+        "Meta",
+        "Instagram",
+        "WhatsApp",
+        "Outage"
+      ],
+      "summary": "Microsoft Azure along with Meta's Instagram and WhatsApp experienced widespread disruptions over the past 24 hours, with Microsoft monitoring residual impacts.",
+      "transcript": "On the infrastructure side, both Microsoft and Meta wrestled with widespread service outages over the past twenty-four hours that knocked out or degraded Instagram, WhatsApp, and Microsoft's Azure cloud platform for users around the globe. While services have largely stabilized, Microsoft said its engineering teams remain focused on resolving any residual impact and monitoring cloud health closely. Combined with other recent high-profile infrastructure hiccups, the disruptions are a timely reminder of how much daily communication and enterprise software rests on a handful of hyperscale cloud providers.",
+      "sources": [
+        "https://www.cnn.com/2026/12/14/tech/whatsapp-instagram-facebook-report-outages-intl-hnk"
+      ],
+      "start_ms": 1166770,
+      "end_ms": 1207142,
+      "start_timestamp": "19:27",
+      "end_timestamp": "20:07"
+    },
+    {
+      "name": "United States and Argentina Sign Technology Prosperity Deal",
+      "category": "Technology & Gadgets",
+      "tags": [
+        "US",
+        "Argentina",
+        "Tech Policy",
+        "Space",
+        "Energy"
+      ],
+      "summary": "The U.S. and Argentina signed a bilateral MOU in Doral covering space collaboration, energy resilience, secure communications infrastructure, IP protection, and STEM programs.",
+      "transcript": "In international tech policy, the United States and Argentina signed a bilateral Technology Prosperity Deal on Monday during the G twenty summit in Doral, Florida. The Memorandum of Understanding outlines expanded collaboration across space exploration, energy innovation and grid resilience, secure communications infrastructure, intellectual property protection, and cross-sector STEM talent programs—including accelerated degree initiatives and shared access to scientific infrastructure. Notably, the agreement also formalizes cooperation around artificial intelligence and safeguards for sensitive research industries.",
+      "sources": [
+        "https://www.whitehouse.gov/releases/2026/12/memorandum-of-understanding-between-the-government-of-the-united-states-of-america-and-the-government-of-the-argentine-republic-regarding-the-technology-prosperity-deal/"
+      ],
+      "start_ms": 1207142,
+      "end_ms": 1242790,
+      "start_timestamp": "20:07",
+      "end_timestamp": "20:43"
+    },
+    {
+      "name": "Apple's M6 iMac, PROLED MacBook Pro, and Samsung S90H OLED Lead December Hardware Reviews",
+      "category": "Technology & Gadgets",
+      "tags": [
+        "Gadgets",
+        "Apple",
+        "MacBook Pro",
+        "iMac",
+        "Samsung",
+        "TVs"
+      ],
+      "summary": "December hardware roundups spotlighted Apple's PROLED MacBook Pro, iPad mini A20 Pro, and M6 iMac alongside Samsung's S90H OLED TV and Hisense's UR9 RGB LED TV.",
+      "transcript": "Switching over to gadgets, tech reviewers are wrapping up their final hardware roundups of twenty twenty-six, and Apple's late-year lineup is earning strong marks across the board. Testers praised the new MacBook Pro with its PROLED XDR display for pairing a vivid screen with marathon battery life, called the slimline iPad mini powered by the A twenty Pro chip a joy for everyday portable use, and singled out the new M six iMac as a standout all-in-one desktop. On the home entertainment front, Samsung's mid-range S ninety H OLED TV earned top overall marks for value and picture quality, while Hisense's UR nine showed off promising early RGB LED backlighting—though reviewers suggest waiting for prices to settle before jumping in.",
+      "sources": [
+        "https://www.techradar.com/tech/top-tech-of-the-month-the-best-new-gadgets-weve-tested-for-december-2026"
+      ],
+      "start_ms": 1242790,
+      "end_ms": 1300342,
+      "start_timestamp": "20:43",
+      "end_timestamp": "21:40"
+    },
+    {
+      "name": "Foldables, 5K OLED Monitors, and AR Glasses Dominate Best Gadgets of 2026",
+      "category": "Technology & Gadgets",
+      "tags": [
+        "Gadgets",
+        "Foldables",
+        "Galaxy Z Fold 8",
+        "AR Glasses",
+        "Monitors",
+        "Audio"
+      ],
+      "summary": "Year-end gadget lists spotlighted the Galaxy Z Fold 8, iPhone Duo, Alienware 39-inch 5K OLED monitor, $299 TCL RayNeo Air 4 Pro AR glasses, Nothing Headphone (a), and JBL Cove audio.",
+      "transcript": "Looking across the broader gadget landscape this December, foldables and wearable displays are officially having their mainstream moment. The Samsung Galaxy Z Fold eight and Apple's iPhone Duo both landed near the top of year-end lists—with CNET even building a stress-testing robot that folded a smartphone one million times without breaking a sweat. For PC gamers and desk setups, the Alienware thirty-nine-inch five-K OLED ultrawide gaming monitor caught eyes at around one thousand dollars on sale, while dual-screen laptop fans praised the twenty twenty-six Asus Zenbook Duo. Meanwhile, smart glasses and audio wearables kept getting more practical, from budget-friendly two hundred ninety-nine dollar TCL RayNeo Air four Pro AR glasses with HDR ten support to the Nothing Headphone A—now on sale around one hundred nine dollars with a massive one hundred thirty-five hours of battery life—and JBL's new Cove whole-home Dolby Atmos audio system aiming squarely at Sonos.",
+      "sources": [
+        "https://mashable.com/tech/best-gadgets-2026"
+      ],
+      "start_ms": 1300342,
+      "end_ms": 1369060,
+      "start_timestamp": "21:40",
+      "end_timestamp": "22:49"
+    },
+    {
+      "name": "G20 Leaders Find Early Consensus on AI Safety Guardrails Ahead of UK Presidency",
+      "category": "Artificial Intelligence",
+      "tags": [
+        "AI",
+        "AI Safety",
+        "G20",
+        "UK",
+        "Policy"
+      ],
+      "summary": "UK Prime Minister Andy Burnham announced that trusted AI and safety guardrails will top Britain's G20 presidency agenda next year, building on earlier U.S. proposals.",
+      "transcript": "At the G twenty summit in Doral on Monday, artificial intelligence emerged as one of the few areas where world leaders found quick common ground. British Prime Minister Andy Burnham announced that AI governance will sit at the very top of the United Kingdom's agenda when it assumes the G twenty presidency next year. Burnham emphasized promoting an AI-for-good approach to capture breakthroughs in medicine, science, and productivity, while warning that a single catastrophic AI incident could shatter public trust worldwide. He pledged that London will build directly on the guardrail framework proposed by the Trump administration earlier this year to pioneer what he called trusted AI.",
+      "sources": [
+        "https://www.mprnews.org/story/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit"
+      ],
+      "start_ms": 1373810,
+      "end_ms": 1423109,
+      "start_timestamp": "22:54",
+      "end_timestamp": "23:43"
+    },
+    {
+      "name": "December 2026 Sees 31 AI Model Releases Led by GPT-6.3 Astra, Gemini 4 Live, and Amazon Ergo",
+      "category": "Artificial Intelligence",
+      "tags": [
+        "AI Models",
+        "OpenAI",
+        "Google",
+        "Amazon",
+        "Open Weights"
+      ],
+      "summary": "December brought 31 model launches from 25 vendors, including OpenAI's GPT-6.3 Astra, Google's Gemini 4 Live and Gemini Transcribe 1, and Amazon's first open-weight model Ergo (1.1T MoE).",
+      "transcript": "On the model release front, December has been an absolute whirlwind, with more than thirty new AI models launched by twenty-five vendors—including nineteen open-weight releases. Just days ago on December eleventh, OpenAI rolled out GPT six point three Astra, a flagship model featuring native audio, continuous video perception, and a persistent mode built for twenty-four-hour autonomous workflows. Earlier in the month, Google shipped Gemini four Live and Gemini four Live Translate—delivering sub-second voice replies around zero point three nine seconds and speech-to-speech translation across more than seventy languages—followed by Gemini Transcribe One for up to eight hours of batch audio transcription. Meanwhile, Amazon entered the open-weight race for the first time with Ergo, a massive one point one trillion parameter mixture-of-experts model built for agentic coding and enterprise automation.",
+      "sources": [
+        "https://af.net/realtime/ai-model-releases-december-2026/",
+        "https://mediaheavy.com/top-ai-news-2026.php"
+      ],
+      "start_ms": 1423109,
+      "end_ms": 1483089,
+      "start_timestamp": "23:43",
+      "end_timestamp": "24:43"
+    },
+    {
+      "name": "Local Open-Weight Models Shrink Memory Footprints with Qwen4-35B-A3B and FLUX 3.1",
+      "category": "Artificial Intelligence",
+      "tags": [
+        "Local AI",
+        "Qwen4",
+        "FLUX 3.1",
+        "CellGemma",
+        "Open Weights"
+      ],
+      "summary": "Alibaba's Apache-2.0 Qwen4-35B-A3B runs locally in ~18 GB RAM and Black Forest Labs released FLUX 3.1 Image, while MiniMax and DeepSeek weigh extra safety checks before open releases.",
+      "transcript": "For anyone running AI locally on their own hardware, the most exciting story of December is how much capability is now fitting into consumer memory budgets. Alibaba released Qwen four thirty-five B A three B under the permissive Apache two point oh license—a multimodal mixture-of-experts model handling text, images, and video that can run locally in roughly eighteen gigabytes of memory. Black Forest Labs also dropped FLUX three point one Image, generating sharp one-megapixel images in about three seconds, while Google DeepMind open-sourced CellGemma for predicting how human cells respond to candidate drugs. At the same time, cybersecurity concerns are starting to reshape open-weight norms, with reports that labs like MiniMax and DeepSeek are weighing extra pre-release safety evaluations before publishing frontier weights publicly.",
+      "sources": [
+        "https://af.net/realtime/ai-model-releases-december-2026/",
+        "https://mediaheavy.com/top-ai-news-2026.php"
+      ],
+      "start_ms": 1483089,
+      "end_ms": 1538550,
+      "start_timestamp": "24:43",
+      "end_timestamp": "25:39"
+    },
+    {
+      "name": "AI-Assisted NemesIIS Attacks Breach Nearly 80 U.S. Government Systems (CVE-2026-142748)",
+      "category": "Cybersecurity",
+      "tags": [
+        "CVE-2026-142748",
+        "NemesIIS",
+        "Microsoft IIS",
+        "AI Hacking",
+        "Critical CVE"
+      ],
+      "summary": "Hackers using the autonomous Artex AI tool mass-exploited CVE-2026-142748 (CVSS 9.8) in Microsoft IIS / .NET Framework, breaching NASA, the Energy Department, and nearly 80 government agencies.",
+      "transcript": "Leading today's security alerts, researchers report that hackers using an autonomous AI-powered hacking tool called Artex have compromised nearly eighty United States government systems—including servers at NASA, the Department of Energy, the Kentucky state government, the Mississippi Department of Health, and the New Mexico Environment Department. The campaign exploits a critical nine point eight severity vulnerability dubbed NemesIIS, tracked as C V E twenty twenty-six, one four two seven four eight. The flaw hits classic ASP dot NET running on Microsoft IIS servers, allowing an unauthenticated remote attacker to execute arbitrary code with a single crafted HTTP request against default configurations. Microsoft rushed out an emergency patch on December eighth, but attackers began mass-exploiting unpatched systems within hours—with security monitors logging more than two hundred sixty-six thousand exploitation attempts over the past week, delivering everything from credential stealers and crypto miners to ransomware. Security leaders are calling it one of the first truly impactful AI-accelerated mass exploitation waves, operating up to a hundred times faster than manual campaigns.",
+      "sources": [
+        "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/",
+        "https://www.forbes.com/sites/saradorn/2026/12/14/ai-assisted-hacks-hit-nasa-energy-department-and-nearly-80-other-government-agencies-report-says/",
+        "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+        "https://www.infosecurity-magazine.com/news-features/top-10-software-vulnerability/"
+      ],
+      "start_ms": 1543300,
+      "end_ms": 1628532,
+      "start_timestamp": "25:43",
+      "end_timestamp": "27:09"
+    },
+    {
+      "name": "Second Critical Microsoft IIS Zero-Day (CVE-2026-105519) Patched Out of Band",
+      "category": "Cybersecurity",
+      "tags": [
+        "CVE-2026-105519",
+        "Microsoft IIS",
+        "Zero-Day",
+        "CISA KEV",
+        "Windows"
+      ],
+      "summary": "Microsoft issued separate Dec. 10 out-of-band Windows patches for actively exploited IIS zero-day CVE-2026-105519; CISA added it to KEV and warns the NemesIIS patch does not fix it.",
+      "transcript": "Making matters even more urgent for Windows administrators, Microsoft was forced to release separate out-of-band Windows security updates on December tenth for a second actively exploited IIS zero-day tracked as C V E twenty twenty-six, one zero five five one nine. The path-equivalence flaw affects IIS applications using ASP dot NET Forms authentication and configuration-based access restrictions, letting unauthenticated attackers bypass access controls, steal sensitive data, or achieve remote code execution. Both the United States and Australian governments issued urgent patch advisories, and CISA added the bug to its Known Exploited Vulnerabilities catalog with a tight federal remediation deadline. Crucially, Microsoft warns that installing the December eighth NemesIIS .NET Framework patch does not fix this second zero-day—admins need both updates applied immediately, and should also watch out for a third IIS bug dubbed IIS two Bleed.",
+      "sources": [
+        "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+        "https://cisoseries.com/cybersecurity-news-another-microsoft-iis-zero-day-dhs-admonishes-cisa-uk-passport-breach/",
+        "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html"
+      ],
+      "start_ms": 1628532,
+      "end_ms": 1698442,
+      "start_timestamp": "27:09",
+      "end_timestamp": "28:18"
+    },
+    {
+      "name": "CISA Adds Critical Vite Frontend Vulnerability (CVE-2026-140097) to KEV Catalog",
+      "category": "Cybersecurity",
+      "tags": [
+        "CVE-2026-140097",
+        "Vite",
+        "JavaScript",
+        "CISA KEV",
+        "Vulnerability"
+      ],
+      "summary": "Active exploitation targeting environment variables in exposed Vite dev servers prompted CISA to add CVE-2026-140097 to its KEV catalog; users should update to patched Vite releases.",
+      "transcript": "Finally, for web developers and self-hosters, CISA added a critical vulnerability in the popular Vite JavaScript frontend framework—tracked as C V E twenty twenty-six, one four zero zero nine seven—to its Known Exploited Vulnerabilities catalog. Researchers at VulnCheck observed in-the-wild attacks targeting environment variables within twenty-four hours of the CVE going public. The risk applies to Vite development servers exposed to a network, including local dev servers accidentally exposed via reverse proxies or port forwarding. If you run Vite in any of your home lab or coding projects, double-check that you're updated to versions six point four point six, seven point three point eight, eight point one point seven, eight point two point five, or eight point three point seven.",
+      "sources": [
+        "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/"
+      ],
+      "start_ms": 1698442,
+      "end_ms": 1760690,
+      "start_timestamp": "28:18",
+      "end_timestamp": "29:21"
+    },
+    {
+      "name": "Home Assistant 2026.12 Launches Local Voice Engine and Urgent 2026.12.2 Security Patch",
+      "category": "Hobbies & Open Source",
+      "tags": [
+        "Home Assistant",
+        "Smart Home",
+        "Voice",
+        "Security Patch",
+        "Self-Hosting"
+      ],
+      "summary": "Home Assistant 2026.12 introduces a local Voice Support app removing wake-word beep delays and transitions HACS into the Marketplace, while 2026.12.2 patches critical security flaws.",
+      "transcript": "Starting with your smart home, Home Assistant twenty twenty-six point twelve is officially out, and it's one of the biggest releases in the project's history after nearly fifty thousand pull requests this year. The headline feature for local-first enthusiasts is a brand-new Voice Support app that runs directly on your own hardware and removes the awkward pause after the wake word—you can now say Okay Nabu, turn on the lights in one natural breath without waiting for a beep, and it automatically detects when you finish speaking. The update also graduates purpose-specific triggers and conditions out of Labs, introduces a redesigned map, and officially transitions HACS into the built-in Marketplace. One critical action item before you tinker with new Bubble Card dashboards: make sure you upgrade all the way to version twenty twenty-six point twelve point two right away, as that point release fixes critical security vulnerabilities.",
+      "sources": [
+        "https://www.home-assistant.io/blog/2026/12/02/release-202612/",
+        "https://www.hackster.io/news/home-assistant-2026-12-launches-with-cooler-covers-better-buttons-and-a-new-voice-engine-to-try-2fe9d875cad2"
+      ],
+      "start_ms": 1765440,
+      "end_ms": 1836643,
+      "start_timestamp": "29:25",
+      "end_timestamp": "30:37"
+    },
+    {
+      "name": "Linux 7.4-rc7 Ships as Torvalds Tells Maintainers to Ignore Holiday LLM Noise",
+      "category": "Hobbies & Open Source",
+      "tags": [
+        "Linux",
+        "Kernel",
+        "Linus Torvalds",
+        "Open Source"
+      ],
+      "summary": "Linus Torvalds released Linux 7.4-rc7 ahead of the Dec. 20 stable launch and urged maintainers to take a full holiday break and delete automated LLM review noise.",
+      "transcript": "In Linux kernel news, Linus Torvalds released Linux seven point four release candidate seven on Sunday, keeping the stable seven point four kernel right on schedule for a December twentieth launch ahead of Christmas. In classic Torvalds fashion, he reminded contributors—especially in the United States—to treat late December as a real two-week holiday break rather than a two-day pause. He also offered blunt advice on automated AI code reviews flooding mailing lists: just ignore that LLM noise for the season and delete it without feeling guilty, adding that the machines will happily repeat themselves endlessly in twenty twenty-seven.",
+      "sources": [
+        "https://www.phoronix.com/news/Linux-7.4-rc7-Released",
+        "https://www.zdnet.com/business/torvalds-linux-7-4-rc7-kernel-update-christmas/"
+      ],
+      "start_ms": 1836643,
+      "end_ms": 1885903,
+      "start_timestamp": "30:37",
+      "end_timestamp": "31:26"
+    },
+    {
+      "name": "TrueNAS 27 GA Adds LXC GPU Passthrough Alongside Proxmox VE 9.3 and Tailscale Upgrades",
+      "category": "Hobbies & Open Source",
+      "tags": [
+        "Homelab",
+        "TrueNAS",
+        "Proxmox",
+        "Tailscale",
+        "Self-Hosting"
+      ],
+      "summary": "TrueNAS 27 GA brings GPU passthrough into LXC containers, Proxmox VE 9.3 adds an HA host maintenance-mode GUI, and Tailscale rolls out hybrid post-quantum handshakes.",
+      "transcript": "For your home lab and server consolidation projects, there's plenty to explore this week. TrueNAS twenty-seven officially hit general availability, introducing native Linux container improvements that now support GPU passthrough directly into LXC containers—great news if you're running media transcoding or lightweight local AI alongside ZFS storage pools. Over on Proxmox VE, version nine point three adds a much-requested high-availability GUI button to place cluster hosts cleanly into maintenance mode. And on the networking front, Tailscale has begun rolling out hybrid post-quantum key-exchange handshakes, so it's a smart time to update both your client devices and your home lab subnet routers.",
+      "sources": [
+        "https://www.virtualizationhowto.com/2026/12/7-home-lab-projects-to-try-this-weekend-december-11-2026/"
+      ],
+      "start_ms": 1885903,
+      "end_ms": 1937402,
+      "start_timestamp": "31:26",
+      "end_timestamp": "32:17"
+    },
+    {
+      "name": "Android 17 December Release and Google System Updates Roll Out Auracast & Privacy Controls",
+      "category": "Hobbies & Open Source",
+      "tags": [
+        "Android",
+        "Android 17",
+        "Auracast",
+        "Privacy",
+        "Galaxy S26"
+      ],
+      "summary": "Android 17's December release brings granular display hue controls, Auracast voice broadcasting with live captions, Tap to Share in Google Photos, and Advanced Protection USB/Wi-Fi safeguards.",
+      "transcript": "In Android news, Google's December twenty twenty-six Android seventeen release and Google System Updates are rolling out this week, alongside the December security patch hitting the Galaxy S twenty-six lineup today. Highlights include granular display hue and color intensity sliders, a new preview for broadcasting your voice over Auracast Bluetooth audio to nearby listeners with on-device live captions and translation, and Tap to Share for beaming photos straight from Google Photos by tapping two Android phones together. On the privacy side, Android's Advanced Protection mode now adds opt-in USB port protection and a toggle to block auto-reconnecting to unsecured Wi-Fi networks, while Wear OS Tiles are officially being renamed Widgets in the Play Store.",
+      "sources": [
+        "https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/",
+        "https://9to5google.com/2026/12/14/december-2026-google-system-updates/",
+        "https://www.droid-life.com/2026/12/14/galaxy-s26-lineup-gets-december-security-patch/"
+      ],
+      "start_ms": 1937402,
+      "end_ms": 1994723,
+      "start_timestamp": "32:17",
+      "end_timestamp": "33:15"
+    },
+    {
+      "name": "Trending December Open-Source Self-Hosting & Local AI Picks",
+      "category": "Hobbies & Open Source",
+      "tags": [
+        "Self-Hosting",
+        "FOSS",
+        "AdGuard Home",
+        "NetBird",
+        "Molly",
+        "Ollama",
+        "Jellyfin"
+      ],
+      "summary": "Notable FOSS releases include AdGuard Home v1.0.2, NetBird v0.85.0, Molly v8.37.3-2, Jellyfin toolkit Lombo-Forge, e-ink AI frame E-maki, and ongoing local AI stack growth.",
+      "transcript": "Rounding out today's open-source spotlight, a few notable December releases are making waves across the self-hosting community: AdGuard Home hit version one point zero point two after crossing its one-point-oh milestone for network-wide DNS ad blocking; NetBird released version zero point eighty-five for self-hosted WireGuard mesh networking; and on Android, Molly—the hardened open-source fork of Signal with passphrase-encrypted local databases—shipped version eight point thirty-seven point three. Meanwhile, over on the self-hosted Reddit megathreads, builders are sharing clever Docker Compose projects like Lombo-Forge, a suite of seventeen lightweight utilities for Jellyfin servers including SSD-to-HDD tiering and automated GPU H.265 shrinking, and E-maki, a self-hosted e-ink picture frame powered by Whisper and Ollama. And if you're running Ollama or ComfyUI on your own rig, keep an eye on the fast-moving local AI stack, where llama dot cpp, Ollama, Open WebUI, and FLUX continue closing the gap with cloud tools—just remember to keep local agent ports firewalled off from the open internet.",
+      "sources": [
+        "https://closednetwork.io/foss-open-source-apps-worth-highlighting/",
+        "https://www.reddit.com/r/selfhosted/comments/1yc85dd/new_project_megathread_week_of_03_dec_2026/",
+        "https://mehmetozgenozdogan.medium.com/local-ai-in-2026-the-year-in-review-january-to-late-november-ae42ec87eb78"
+      ],
+      "start_ms": 1994723,
+      "end_ms": 2069510,
+      "start_timestamp": "33:15",
+      "end_timestamp": "34:30"
+    }
+  ],
+  "duration_seconds": 2078.5,
+  "chapters": [
+    {
+      "index": 1,
+      "title": "Intro, Weather & Today's Schedule",
+      "start_ms": 0,
+      "end_ms": 84200,
+      "start_timestamp": "00:00",
+      "end_timestamp": "01:24"
+    },
+    {
+      "index": 2,
+      "title": "Local & Nevada News",
+      "start_ms": 84950,
+      "end_ms": 292070,
+      "start_timestamp": "01:24",
+      "end_timestamp": "04:52"
+    },
+    {
+      "index": 3,
+      "title": "US & World News",
+      "start_ms": 292820,
+      "end_ms": 480140,
+      "start_timestamp": "04:52",
+      "end_timestamp": "08:00"
+    },
+    {
+      "index": 4,
+      "title": "Around the World (Fun Roundup)",
+      "start_ms": 480890,
+      "end_ms": 592610,
+      "start_timestamp": "08:00",
+      "end_timestamp": "09:52"
+    },
+    {
+      "index": 5,
+      "title": "Politics",
+      "start_ms": 593360,
+      "end_ms": 764690,
+      "start_timestamp": "09:53",
+      "end_timestamp": "12:44"
+    },
+    {
+      "index": 6,
+      "title": "Finance & Markets",
+      "start_ms": 765440,
+      "end_ms": 950750,
+      "start_timestamp": "12:45",
+      "end_timestamp": "15:50"
+    },
+    {
+      "index": 7,
+      "title": "Science & Space",
+      "start_ms": 951500,
+      "end_ms": 1162020,
+      "start_timestamp": "15:51",
+      "end_timestamp": "19:22"
+    },
+    {
+      "index": 8,
+      "title": "Technology & Gadgets",
+      "start_ms": 1162770,
+      "end_ms": 1369060,
+      "start_timestamp": "19:22",
+      "end_timestamp": "22:49"
+    },
+    {
+      "index": 9,
+      "title": "Artificial Intelligence",
+      "start_ms": 1369810,
+      "end_ms": 1538550,
+      "start_timestamp": "22:49",
+      "end_timestamp": "25:38"
+    },
+    {
+      "index": 10,
+      "title": "Cybersecurity & CVEs",
+      "start_ms": 1539300,
+      "end_ms": 1760690,
+      "start_timestamp": "25:39",
+      "end_timestamp": "29:20"
+    },
+    {
+      "index": 11,
+      "title": "Hobbies, Homelab & Open Source",
+      "start_ms": 1761440,
+      "end_ms": 2078510,
+      "start_timestamp": "29:21",
+      "end_timestamp": "34:38"
+    }
+  ],
+  "sections": [
+    {
+      "index": 1,
+      "name": "Intro, Weather & Today's Schedule",
+      "start_ms": 0,
+      "end_ms": 84200,
+      "start_timestamp": "00:00",
+      "end_timestamp": "01:24"
+    },
+    {
+      "index": 2,
+      "name": "Local & Nevada News",
+      "start_ms": 84950,
+      "end_ms": 292070,
+      "start_timestamp": "01:24",
+      "end_timestamp": "04:52"
+    },
+    {
+      "index": 3,
+      "name": "US & World News",
+      "start_ms": 292820,
+      "end_ms": 480140,
+      "start_timestamp": "04:52",
+      "end_timestamp": "08:00"
+    },
+    {
+      "index": 4,
+      "name": "Around the World (Fun Roundup)",
+      "start_ms": 480890,
+      "end_ms": 592610,
+      "start_timestamp": "08:00",
+      "end_timestamp": "09:52"
+    },
+    {
+      "index": 5,
+      "name": "Politics",
+      "start_ms": 593360,
+      "end_ms": 764690,
+      "start_timestamp": "09:53",
+      "end_timestamp": "12:44"
+    },
+    {
+      "index": 6,
+      "name": "Finance & Markets",
+      "start_ms": 765440,
+      "end_ms": 950750,
+      "start_timestamp": "12:45",
+      "end_timestamp": "15:50"
+    },
+    {
+      "index": 7,
+      "name": "Science & Space",
+      "start_ms": 951500,
+      "end_ms": 1162020,
+      "start_timestamp": "15:51",
+      "end_timestamp": "19:22"
+    },
+    {
+      "index": 8,
+      "name": "Technology & Gadgets",
+      "start_ms": 1162770,
+      "end_ms": 1369060,
+      "start_timestamp": "19:22",
+      "end_timestamp": "22:49"
+    },
+    {
+      "index": 9,
+      "name": "Artificial Intelligence",
+      "start_ms": 1369810,
+      "end_ms": 1538550,
+      "start_timestamp": "22:49",
+      "end_timestamp": "25:38"
+    },
+    {
+      "index": 10,
+      "name": "Cybersecurity & CVEs",
+      "start_ms": 1539300,
+      "end_ms": 1760690,
+      "start_timestamp": "25:39",
+      "end_timestamp": "29:20"
+    },
+    {
+      "index": 11,
+      "name": "Hobbies, Homelab & Open Source",
+      "start_ms": 1761440,
+      "end_ms": 2078510,
+      "start_timestamp": "29:21",
+      "end_timestamp": "34:38"
+    }
+  ]
+}
